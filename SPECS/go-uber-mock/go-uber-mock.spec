@@ -4,8 +4,12 @@
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
-%define _name           mock
-%define go_import_path  go.uber.org/mock
+%global go2spec_combine 1
+%global go_import_path go.uber.org/mock
+
+%global go_submodules %{expand:
+go.uber.org/mock 0.4.0
+}
 
 Name:           go-uber-mock
 Version:        0.4.0
@@ -13,34 +17,52 @@ Release:        %autorelease
 Summary:        Mocking framework for Go
 License:        Apache-2.0
 URL:            https://github.com/uber/mock
-VCS:            git:https://github.com/uber/mock.git
-#!RemoteAsset:  sha256:30f28caf179b14a3a4f0ed28135904728e1bf61d78ba5fc4b89a36e301dd621b
-Source0:        https://github.com/uber/mock/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
+# Module: go.uber.org/mock@v0.4.0
+#!RemoteAsset:  sha256:29c088ba1621e04fba8670e388e962f92c15f47cd45a63bf0e5decd6d5d63cd1
+Source0:        https://proxy.golang.org/go.uber.org/mock/@v/v0.4.0.zip#/module-0-v0.4.0.zip
+
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
-BuildRequires:  go
-BuildRequires:  go-rpm-macros
-# Nested test modules are included by the GOPATH-mode test discovery.
-BuildRequires:  go(github.com/stretchr/testify)
-BuildRequires:  go(golang.org/x/exp)
-BuildRequires:  go(golang.org/x/mod)
-BuildRequires:  go(golang.org/x/tools)
-
-Provides:       go(go.uber.org/mock) = %{version}
-Provides:       go(go.uber.org/mock/gomock) = %{version}
-Provides:       go(go.uber.org/mock/mockgen) = %{version}
-
-Requires:       go(golang.org/x/mod)
-Requires:       go(golang.org/x/tools)
+BuildRequires:  go >= 1.20
+BuildRequires:  go-rpm-macros >= 0.3
+BuildRequires:  coreutils
+BuildRequires:  unzip
+BuildRequires:  go(golang.org/x/mod/modfile)
+BuildRequires:  go(golang.org/x/tools/imports)
+BuildRequires:  go(golang.org/x/tools/present)
+Requires:       go(golang.org/x/tools/present)
 
 %description
 Gomock is a mocking framework for Go. It integrates with Go's built-in testing
 package and includes the mockgen source generator.
 
+%prep
+%setup -q -c -T
+
+unzip -q "%{SOURCE0}" -d module-0
+mkdir -p "gopath/src/go.uber.org/mock"
+cp -a "module-0/go.uber.org/mock@v0.4.0/." "gopath/src/go.uber.org/mock/"
+install -D -p -m 0644 "module-0/go.uber.org/mock@v0.4.0/LICENSE" "licenses/module-0/LICENSE"
+
+%build
+
+%install
+export GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOEXPERIMENT=
+export GOPROXY=off GOSUMDB=off
+mkdir -p "%{buildroot}%{go_sys_gopath}/%{go_import_path}"
+cp -a "gopath/src/%{go_import_path}/." "%{buildroot}%{go_sys_gopath}/%{go_import_path}/"
+%go_generate_provides -i %{go_import_path} -v %{version}
+
+%check
+export GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOEXPERIMENT=
+export GOPROXY=off GOSUMDB=off
+export GOPATH="$PWD/gopath:%{gopath}"
+export GOCACHE="$PWD/.gocache"
+%{__go} test %{go_test_flags_default} "%{go_import_path}/..."
+
 %files
-%doc AUTHORS CHANGELOG.md CONTRIBUTING.md README.md
-%license LICENSE
+%license licenses/
 %{go_sys_gopath}/%{go_import_path}
 
 %changelog

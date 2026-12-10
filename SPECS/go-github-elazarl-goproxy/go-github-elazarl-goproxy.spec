@@ -5,16 +5,11 @@
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
-%define _name           goproxy
-%define go_import_path  github.com/elazarl/goproxy
-# Nested Go modules have their own module path/dependencies. The main package
-# tests are also not hermetic in OBS: TestHttpProxyAddrsFromEnv uses
-# process-wide proxy environment caching, and TestSimpleHttpRequest binds fixed
-# localhost:5000. - HNO3Miracle
-%define go_test_exclude_glob %{shrink:
-    %{go_import_path}
-    %{go_import_path}/examples*
-    %{go_import_path}/ext*
+%global go2spec_combine 1
+%global go_import_path github.com/elazarl/goproxy
+
+%global go_submodules %{expand:
+github.com/elazarl/goproxy 1.9.1
 }
 
 Name:           go-github-elazarl-goproxy
@@ -23,39 +18,59 @@ Release:        %autorelease
 Summary:        Customizable HTTP/HTTPS proxy library for Go
 License:        BSD-3-Clause
 URL:            https://github.com/elazarl/goproxy
-#!RemoteAsset:  sha256:ac0dc349576aa7a026a01f38034ae568748bb56502e959778292995b539e12e9
-Source0:        https://github.com/elazarl/goproxy/archive/refs/tags/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
+# Module: github.com/elazarl/goproxy@v1.9.1
+#!RemoteAsset:  sha256:48b4c4ae121327f4550f1f7d9d8579b53a5d1c177af5729c832c3c9d9cc074ec
+Source0:        https://proxy.golang.org/github.com/elazarl/goproxy/@v/v1.9.1.zip#/module-0-v1.9.1.zip
+
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
-BuildRequires:  go
-BuildRequires:  go-rpm-macros
+BuildRequires:  go >= 1.24.0
+BuildRequires:  go-rpm-macros >= 0.3
+BuildRequires:  coreutils
+BuildRequires:  unzip
 BuildRequires:  go(github.com/coder/websocket)
-BuildRequires:  go(github.com/davecgh/go-spew)
-BuildRequires:  go(github.com/pmezard/go-difflib)
-BuildRequires:  go(github.com/stretchr/testify)
-BuildRequires:  go(golang.org/x/net)
-BuildRequires:  go(golang.org/x/text)
-BuildRequires:  go(gopkg.in/yaml.v3)
-
-Provides:       go(github.com/elazarl/goproxy) = %{version}
-
-Requires:       go(golang.org/x/net)
-Requires:       go(golang.org/x/text)
+BuildRequires:  go(github.com/stretchr/testify/assert)
+BuildRequires:  go(github.com/stretchr/testify/require)
+BuildRequires:  go(golang.org/x/net/http2)
+Requires:       go(golang.org/x/net/http2)
 
 %description
 goproxy is a Go library for building customizable HTTP and HTTPS proxy
 servers. It provides hooks for request and response manipulation, CONNECT
 handling, MITM proxying, and custom transports.
 
+%prep
+%setup -q -c -T
+
+unzip -q "%{SOURCE0}" -d module-0
+mkdir -p "gopath/src/github.com/elazarl/goproxy"
+cp -a "module-0/github.com/elazarl/goproxy@v1.9.1/." "gopath/src/github.com/elazarl/goproxy/"
+install -D -p -m 0644 "module-0/github.com/elazarl/goproxy@v1.9.1/LICENSE" "licenses/module-0/LICENSE"
+
+%build
+
+%install
+export GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOEXPERIMENT=
+export GOPROXY=off GOSUMDB=off
+mkdir -p "%{buildroot}%{go_sys_gopath}/%{go_import_path}"
+cp -a "gopath/src/%{go_import_path}/." "%{buildroot}%{go_sys_gopath}/%{go_import_path}/"
+%go_generate_provides -i %{go_import_path} -v %{version}
+
+%check
+export GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOEXPERIMENT=
+export GOPROXY=off GOSUMDB=off
+export GOPATH="$PWD/gopath:%{gopath}"
+export GOCACHE="$PWD/.gocache"
+# Nested Go modules have their own module path/dependencies. The main package
+# tests are also not hermetic in OBS: TestHttpProxyAddrsFromEnv uses
+# process-wide proxy environment caching, and TestSimpleHttpRequest binds fixed
+# localhost:5000. - HNO3Miracle
+%{__go} test %{go_test_flags_default} $(%{__go} list "%{go_import_path}/..." | grep -v -x -E 'github\.com/elazarl/goproxy|github\.com/elazarl/goproxy/examples.*|github\.com/elazarl/goproxy/ext.*')
+
 %files
-%doc README.md
-%license LICENSE
+%license licenses/
 %{go_sys_gopath}/%{go_import_path}
-# Nested Go modules are packaged separately; do not let this module own
-# their source directories, otherwise RPM can hit file conflicts.
-%exclude %{go_sys_gopath}/%{go_import_path}/examples
-%exclude %{go_sys_gopath}/%{go_import_path}/ext
 
 %changelog
 %autochangelog
