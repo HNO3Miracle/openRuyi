@@ -17,7 +17,7 @@ Release:        %autorelease
 Summary:        The Universal Filesystem Abstraction for Go
 License:        Apache-2.0
 URL:            https://github.com/spf13/afero
-#!RemoteAsset
+#!RemoteAsset:  sha256:80f04709b4c8f9d9a3e1dfafd0587092dfae3bbe11d907c23d43160d161bd855
 Source0:        https://github.com/spf13/afero/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    golangmodules
@@ -27,8 +27,6 @@ BuildOption(prep):  -n %{_name}-%{version}
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(golang.org/x/text)
-
-Provides:       go(github.com/spf13/afero) = %{version}
 
 Requires:       go(golang.org/x/text)
 
@@ -50,4 +48,4 @@ architectural patterns through filesystem composition.
 %{go_sys_gopath}/%{go_import_path}
 
 %changelog
-%{?autochangelog}
+%autochangelog

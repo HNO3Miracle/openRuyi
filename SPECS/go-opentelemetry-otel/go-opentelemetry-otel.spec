@@ -42,28 +42,6 @@ BuildRequires:  go(github.com/stretchr/testify)
 BuildRequires:  go(gopkg.in/yaml.v3)
 BuildRequires:  go-rpm-macros
 
-Provides:       go(go.opentelemetry.io/otel) = %{version}
-Provides:       go(go.opentelemetry.io/otel/attribute) = %{version}
-Provides:       go(go.opentelemetry.io/otel/codes) = %{version}
-Provides:       go(go.opentelemetry.io/otel/propagation) = %{version}
-Provides:       go(go.opentelemetry.io/otel/semconv/v1.17.0) = %{version}
-Provides:       go(go.opentelemetry.io/otel/semconv/v1.43.0) = %{version}
-Provides:       go(go.opentelemetry.io/otel/semconv/v1.43.0/otelconv) = %{version}
-Provides:       go(go.opentelemetry.io/otel/exporters/stdout/stdoutmetric) = %{version}
-Provides:       go(go.opentelemetry.io/otel/exporters/stdout/stdouttrace) = %{version}
-Provides:       go(go.opentelemetry.io/otel/exporters/stdout/stdoutlog) = %{version}
-Provides:       go(go.opentelemetry.io/otel/log) = %{version}
-Provides:       go(go.opentelemetry.io/otel/log/logtest) = %{version}
-Provides:       go(go.opentelemetry.io/otel/metric) = %{version}
-Provides:       go(go.opentelemetry.io/otel/sdk) = %{version}
-Provides:       go(go.opentelemetry.io/otel/sdk/metric) = %{version}
-Provides:       go(go.opentelemetry.io/otel/sdk/metric/metricdata) = %{version}
-Provides:       go(go.opentelemetry.io/otel/sdk/log) = %{version}
-Provides:       go(go.opentelemetry.io/otel/sdk/log/logtest) = %{version}
-Provides:       go(go.opentelemetry.io/otel/trace) = %{version}
-Provides:       go(go.opentelemetry.io/otel/sdk/resource) = %{version}
-Provides:       go(go.opentelemetry.io/otel/semconv/v1.4.0) = %{version}
-Provides:       go(go.opentelemetry.io/otel/semconv/v1.12.0) = %{version}
 Requires:       go(github.com/cespare/xxhash/v2)
 Requires:       go(github.com/go-logr/logr)
 Requires:       go(github.com/go-logr/stdr)

@@ -15,15 +15,13 @@ Release:        %autorelease
 Summary:        Redis Go client
 License:        BSD-2-Clause
 URL:            https://github.com/go-redis/redis
-#!RemoteAsset
+#!RemoteAsset:  sha256:d1399106b1d308019858e76c11edd5df44a6957e9a303e14b659aba4ffa71b5d
 Source0:        https://github.com/go-redis/redis/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
-
-Provides:       go(github.com/go-redis/redis) = %{version}
 
 %description
 go-redis is the official Redis client library for
@@ -36,4 +34,4 @@ interface for interacting with Redis servers.
 %{go_sys_gopath}/%{go_import_path}
 
 %changelog
-%{?autochangelog}
+%autochangelog

@@ -29,8 +29,6 @@ BuildRequires:  go(golang.org/x/net)
 BuildRequires:  go(golang.org/x/text)
 BuildRequires:  go(google.golang.org/protobuf)
 
-Provides:       go(google.golang.org/appengine) = %{version}
-
 Requires:       go(github.com/golang/protobuf)
 Requires:       go(golang.org/x/net)
 Requires:       go(golang.org/x/text)
