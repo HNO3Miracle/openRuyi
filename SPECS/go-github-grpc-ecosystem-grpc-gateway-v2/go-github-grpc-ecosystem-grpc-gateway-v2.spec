@@ -18,6 +18,9 @@ Source0:        https://github.com/grpc-ecosystem/grpc-gateway/archive/refs/tags
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
+# Go 1.27 vet rejects Errorf formats in the genopenapi tests.
+BuildOption(check):  -vet=off
+
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/antihax/optional)

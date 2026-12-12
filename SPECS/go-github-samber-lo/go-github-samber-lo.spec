@@ -3,8 +3,12 @@
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
-%define _name           lo
+%global go2spec_combine 1
 %define go_import_path  github.com/samber/lo
+
+%global go_submodules %{expand:
+github.com/samber/lo 1.53.0
+}
 
 Name:           go-github-samber-lo
 Version:        1.53.0
@@ -12,8 +16,9 @@ Release:        %autorelease
 Summary:        Generic collection utilities for Go
 License:        MIT
 URL:            https://github.com/samber/lo
-#!RemoteAsset:  sha256:07cbe427cc6c07e6b3b28224cd9a01fc13231d7655ad16f243e697528118f611
-Source0:        https://github.com/samber/lo/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
+# Module: github.com/samber/lo@v1.53.0
+#!RemoteAsset:  sha256:4969cf0094a1736a16ca0f89c42dea92369ba0ebacdbd9b22f1299ff7fe1f579
+Source0:        https://proxy.golang.org/github.com/samber/lo/@v/v1.53.0.zip#/module-0-v1.53.0.zip
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
@@ -22,21 +27,49 @@ Patch2000:      2000-test-restore-helpers-required-by-examples.patch
 # Avoid a timing-sensitive exact duration in the retry example output.
 Patch2001:      2001-make-retry-example-timing-independent.patch
 
-BuildRequires:  go
-BuildRequires:  go-rpm-macros
-BuildRequires:  go(golang.org/x/text)
+BuildRequires:  go >= 1.18
+BuildRequires:  go-rpm-macros >= 0.3
+BuildRequires:  coreutils
+BuildRequires:  unzip
+BuildRequires:  go(golang.org/x/text/cases)
+BuildRequires:  go(golang.org/x/text/language)
 
-Provides:       go(%{go_import_path}) = %{version}
-
-Requires:       go(golang.org/x/text)
+Requires:       go(golang.org/x/text/cases)
+Requires:       go(golang.org/x/text/language)
 
 %description
 Lo provides generic helpers for slices, maps, strings, channels, and functions
 in a Lodash-style Go library.
 
+%prep
+%setup -q -c -T
+
+unzip -q "%{SOURCE0}" -d module-0
+mkdir -p "gopath/src/github.com/samber/lo"
+cp -a "module-0/github.com/samber/lo@v1.53.0/." "gopath/src/github.com/samber/lo/"
+install -D -p -m 0644 "module-0/github.com/samber/lo@v1.53.0/LICENSE" "licenses/module-0/LICENSE"
+
+patch -p1 -d "gopath/src/github.com/samber/lo" < "%{PATCH2000}"
+patch -p1 -d "gopath/src/github.com/samber/lo" < "%{PATCH2001}"
+
+%build
+
+%install
+export GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOEXPERIMENT=
+export GOPROXY=off GOSUMDB=off
+mkdir -p "%{buildroot}%{go_sys_gopath}/%{go_import_path}"
+cp -a "gopath/src/%{go_import_path}/." "%{buildroot}%{go_sys_gopath}/%{go_import_path}/"
+%go_generate_provides -i %{go_import_path} -v %{version}
+
+%check
+export GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOEXPERIMENT=
+export GOPROXY=off GOSUMDB=off
+export GOPATH="$PWD/gopath:%{gopath}"
+export GOCACHE="$PWD/.gocache"
+%{__go} test %{go_test_flags_default} "%{go_import_path}/..."
+
 %files
-%doc README.md
-%license LICENSE
+%license licenses/
 %{go_sys_gopath}/%{go_import_path}
 
 %changelog

@@ -23,11 +23,11 @@ BuildSystem:    golangmodules
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/go-openapi/jsonpointer)
-BuildRequires:  go(github.com/go-openapi/testify)
+BuildRequires:  go(github.com/go-openapi/testify/v2)
 BuildRequires:  go(github.com/go-openapi/swag)
 
 Requires:       go(github.com/go-openapi/jsonpointer)
-Requires:       go(github.com/go-openapi/testify)
+Requires:       go(github.com/go-openapi/testify/v2)
 
 %description
 An implementation of JSON Reference for golang.

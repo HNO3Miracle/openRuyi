@@ -21,6 +21,14 @@
 %define dir_root        go-genproto-%{commit_root}
 %define dir_api         go-genproto-%{commit_api}
 %define dir_rpc         go-genproto-%{commit_rpc}
+%global go_submodules %{expand:
+google.golang.org/genproto/googleapis/api %{version_api}
+google.golang.org/genproto/googleapis/api/apikeys %{version_api}
+google.golang.org/genproto/googleapis/api/servicecontrol %{version_api}
+google.golang.org/genproto/googleapis/api/servicemanagement %{version_api}
+google.golang.org/genproto/googleapis/api/serviceusage %{version_api}
+google.golang.org/genproto/googleapis/rpc %{version_rpc}
+}
 
 Name:           go-google-genproto
 Version:        %{version_api}
@@ -44,6 +52,7 @@ BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/golang/protobuf)
 
+# These directories hold no Go files, so the macro cannot generate them.
 Provides:       go(google.golang.org/genproto) = %{version_root}
 Provides:       go(google.golang.org/genproto/googleapis/api) = %{version_api}
 
@@ -64,6 +73,7 @@ interacting with Google's gRPC APIs.
 %package        googleapis-rpc
 Summary:        Common Google APIs RPC protos
 
+# The module root holds no Go files, so the macro cannot generate this one.
 Provides:       go(google.golang.org/genproto/googleapis/rpc) = %{version_rpc}
 Requires:       go(google.golang.org/protobuf)
 
@@ -82,6 +92,7 @@ cp -a %{dir_rpc}/googleapis/rpc %{dir_root}/googleapis/rpc
 %install
 install -d %{buildroot}%{go_sys_gopath}/$(dirname %{go_import_path})
 cp -a %{dir_root} %{buildroot}%{go_sys_gopath}/%{go_import_path}
+%go_generate_provides -i %{go_import_path} -v %{version_root}
 
 %check
 export GO111MODULE=off

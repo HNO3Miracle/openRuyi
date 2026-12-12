@@ -4,9 +4,12 @@
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
-%define _name           viper
+%global go2spec_combine 1
 %define go_import_path  github.com/spf13/viper
-%global go_test_exclude github.com/spf13/viper/remote
+
+%global go_submodules %{expand:
+github.com/spf13/viper 1.21.0
+}
 
 Name:           go-github-spf13-viper
 Version:        1.21.0
@@ -14,15 +17,16 @@ Release:        %autorelease
 Summary:        Go configuration with fangs
 License:        MIT
 URL:            https://github.com/spf13/viper
-#!RemoteAsset
-Source0:        https://github.com/spf13/viper/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
+# Module: github.com/spf13/viper@v1.21.0
+#!RemoteAsset:  sha256:4096e4ccdbb74027c49f0dfede6d67193053b0d1c1ecce57543cf3dacc7b249e
+Source0:        https://proxy.golang.org/github.com/spf13/viper/@v/v1.21.0.zip#/module-0-v1.21.0.zip
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
-BuildOption(prep):  -n %{_name}-%{version}
-
-BuildRequires:  go
-BuildRequires:  go-rpm-macros
+BuildRequires:  go >= 1.23.8
+BuildRequires:  go-rpm-macros >= 0.3
+BuildRequires:  coreutils
+BuildRequires:  unzip
 BuildRequires:  go(github.com/fsnotify/fsnotify)
 BuildRequires:  go(github.com/go-viper/mapstructure/v2)
 BuildRequires:  go(github.com/pelletier/go-toml/v2)
@@ -30,11 +34,10 @@ BuildRequires:  go(github.com/sagikazarmark/locafero)
 BuildRequires:  go(github.com/spf13/afero)
 BuildRequires:  go(github.com/spf13/cast)
 BuildRequires:  go(github.com/spf13/pflag)
-BuildRequires:  go(github.com/stretchr/testify)
+BuildRequires:  go(github.com/stretchr/testify/assert)
+BuildRequires:  go(github.com/stretchr/testify/require)
 BuildRequires:  go(github.com/subosito/gotenv)
 BuildRequires:  go(go.yaml.in/yaml/v3)
-
-Provides:       go(github.com/spf13/viper) = %{version}
 
 Requires:       go(github.com/fsnotify/fsnotify)
 Requires:       go(github.com/go-viper/mapstructure/v2)
@@ -43,7 +46,6 @@ Requires:       go(github.com/sagikazarmark/locafero)
 Requires:       go(github.com/spf13/afero)
 Requires:       go(github.com/spf13/cast)
 Requires:       go(github.com/spf13/pflag)
-Requires:       go(github.com/stretchr/testify)
 Requires:       go(github.com/subosito/gotenv)
 Requires:       go(go.yaml.in/yaml/v3)
 
@@ -68,10 +70,34 @@ configuration needs and formats. It supports:
 Viper can be thought of as a registry for all of your applications'
 configuration needs.
 
+%prep
+%setup -q -c -T
+
+unzip -q "%{SOURCE0}" -d module-0
+mkdir -p "gopath/src/github.com/spf13/viper"
+cp -a "module-0/github.com/spf13/viper@v1.21.0/." "gopath/src/github.com/spf13/viper/"
+install -D -p -m 0644 "module-0/github.com/spf13/viper@v1.21.0/LICENSE" "licenses/module-0/LICENSE"
+
+%build
+
+%install
+export GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOEXPERIMENT=
+export GOPROXY=off GOSUMDB=off
+mkdir -p "%{buildroot}%{go_sys_gopath}/%{go_import_path}"
+cp -a "gopath/src/%{go_import_path}/." "%{buildroot}%{go_sys_gopath}/%{go_import_path}/"
+%go_generate_provides -i %{go_import_path} -v %{version}
+
+%check
+export GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOEXPERIMENT=
+export GOPROXY=off GOSUMDB=off
+export GOPATH="$PWD/gopath:%{gopath}"
+export GOCACHE="$PWD/.gocache"
+# The optional remote provider needs unpackaged dependencies; skip its tests.
+%{__go} test %{go_test_flags_default} $(%{__go} list "%{go_import_path}/..." | grep -v -x -E 'github\.com/spf13/viper/remote')
+
 %files
-%license LICENSE*
-%doc README*
+%license licenses/
 %{go_sys_gopath}/%{go_import_path}
 
 %changelog
-%{?autochangelog}
+%autochangelog

@@ -4,12 +4,12 @@
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
-%define _name           ldap
-%define go_import_path  github.com/go-ldap/ldap
-# gssapi pulls jcmturner/gokrb5, which is unused by MinIO pkg/v3.
-%define go_test_exclude_glob github.com/go-ldap/ldap/v3/gssapi*
-# Remaining v3 tests dial 127.0.0.1:3389 and fail in the build sandbox.
-%define go_test_ignore_failure 1
+%global go2spec_combine 1
+%define go_import_path  github.com/go-ldap/ldap/v3
+
+%global go_submodules %{expand:
+github.com/go-ldap/ldap/v3 3.4.13
+}
 
 Name:           go-github-go-ldap-ldap
 Version:        3.4.13
@@ -17,27 +17,46 @@ Release:        %autorelease
 Summary:        Basic LDAP v3 functionality for the GO programming language.
 License:        MIT
 URL:            https://github.com/go-ldap/ldap
-#!RemoteAsset:  sha256:554427b39afe6ddd4f90af137a46fc7b1cd8d16b70b38c3a214237af298faa71
-Source0:        https://github.com/go-ldap/ldap/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
+# Module: github.com/go-ldap/ldap/v3@v3.4.13
+#!RemoteAsset:  sha256:d2fac2f2755855ecc2e85be6b772f0c2bf30980aec7edd21ad5622918038c9f0
+Source0:        https://proxy.golang.org/github.com/go-ldap/ldap/v3/@v/v3.4.13.zip#/module-0-v3.4.13.zip
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
-BuildRequires:  go
-BuildRequires:  go-rpm-macros
+BuildRequires:  go >= 1.24.0
+BuildRequires:  go-rpm-macros >= 0.3
+BuildRequires:  coreutils
+BuildRequires:  unzip
 BuildRequires:  go(github.com/Azure/go-ntlmssp)
 BuildRequires:  go(github.com/go-asn1-ber/asn1-ber)
 BuildRequires:  go(github.com/google/uuid)
-BuildRequires:  go(github.com/stretchr/testify)
-BuildRequires:  go(golang.org/x/crypto)
-
-Provides:       go(github.com/go-ldap/ldap) = %{version}
-# The v3.4.x archive stores the module in v3/; MinIO pkg/v3 imports /v3.
-Provides:       go(github.com/go-ldap/ldap/v3) = %{version}
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8/client)
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8/config)
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8/credentials)
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8/crypto)
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8/gssapi)
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8/iana/keyusage)
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8/keytab)
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8/messages)
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8/spnego)
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8/types)
+BuildRequires:  go(github.com/stretchr/testify/assert)
+BuildRequires:  go(golang.org/x/crypto/md4)
 
 Requires:       go(github.com/Azure/go-ntlmssp)
 Requires:       go(github.com/go-asn1-ber/asn1-ber)
 Requires:       go(github.com/google/uuid)
-Requires:       go(golang.org/x/crypto)
+Requires:       go(github.com/jcmturner/gokrb5/v8/client)
+Requires:       go(github.com/jcmturner/gokrb5/v8/config)
+Requires:       go(github.com/jcmturner/gokrb5/v8/credentials)
+Requires:       go(github.com/jcmturner/gokrb5/v8/crypto)
+Requires:       go(github.com/jcmturner/gokrb5/v8/gssapi)
+Requires:       go(github.com/jcmturner/gokrb5/v8/iana/keyusage)
+Requires:       go(github.com/jcmturner/gokrb5/v8/keytab)
+Requires:       go(github.com/jcmturner/gokrb5/v8/messages)
+Requires:       go(github.com/jcmturner/gokrb5/v8/spnego)
+Requires:       go(github.com/jcmturner/gokrb5/v8/types)
+Requires:       go(golang.org/x/crypto/md4)
 
 %description
 Basic LDAP v3 functionality for the GO programming language.
@@ -57,9 +76,34 @@ The library implements the following specifications:
    Sorting of Search Results
  * (https://datatracker.ietf.org/doc/html/rfc4532) for WhoAmI requests
 
+%prep
+%setup -q -c -T
+
+unzip -q "%{SOURCE0}" -d module-0
+mkdir -p "gopath/src/github.com/go-ldap/ldap/v3"
+cp -a "module-0/github.com/go-ldap/ldap/v3@v3.4.13/." "gopath/src/github.com/go-ldap/ldap/v3/"
+install -D -p -m 0644 "module-0/github.com/go-ldap/ldap/v3@v3.4.13/LICENSE" "licenses/module-0/LICENSE"
+
+%build
+
+%install
+export GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOEXPERIMENT=
+export GOPROXY=off GOSUMDB=off
+mkdir -p "%{buildroot}%{go_sys_gopath}/%{go_import_path}"
+cp -a "gopath/src/%{go_import_path}/." "%{buildroot}%{go_sys_gopath}/%{go_import_path}/"
+%go_generate_provides -i %{go_import_path} -v %{version}
+
+%check
+export GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOFLAGS= GOEXPERIMENT=
+export GOPROXY=off GOSUMDB=off
+export GOPATH="$PWD/gopath:%{gopath}"
+export GOCACHE="$PWD/.gocache"
+# gssapi pulls jcmturner/gokrb5, which is unused by MinIO pkg/v3.
+# Remaining v3 tests dial 127.0.0.1:3389 and fail in the build sandbox.
+%{__go} test %{go_test_flags_default} $(%{__go} list "%{go_import_path}/..." | grep -v -x -E 'github\.com/go-ldap/ldap/v3/gssapi.*') || :
+
 %files
-%doc README*
-%license LICENSE*
+%license licenses/
 %{go_sys_gopath}/%{go_import_path}
 
 %changelog

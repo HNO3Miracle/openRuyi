@@ -26,6 +26,8 @@ BuildRequires:  go(github.com/josharian/intern)
 
 Provides:       go(github.com/mailru/easyjson) = %{version}
 
+Requires:       go(github.com/josharian/intern)
+
 %description
 Package easyjson provides a fast and easy way to marshal/unmarshal Go
 structs to/from JSON without the use of reflection. In performance

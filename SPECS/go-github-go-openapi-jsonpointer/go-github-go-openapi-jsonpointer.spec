@@ -21,10 +21,10 @@ BuildSystem:    golangmodules
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/go-openapi/swag)
-BuildRequires:  go(github.com/go-openapi/testify)
+BuildRequires:  go(github.com/go-openapi/testify/v2)
 
 Requires:       go(github.com/go-openapi/swag)
-Requires:       go(github.com/go-openapi/testify)
+Requires:       go(github.com/go-openapi/testify/v2)
 
 %description
 An implementation of JSON Pointer for golang, which supports go struct.

@@ -23,13 +23,15 @@ BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/go-openapi/jsonpointer)
 BuildRequires:  go(github.com/go-openapi/jsonreference)
 BuildRequires:  go(github.com/go-openapi/swag)
-BuildRequires:  go(github.com/go-openapi/testify)
+BuildRequires:  go(github.com/go-openapi/testify/v2)
+BuildRequires:  go(github.com/go-openapi/testify/enable/yaml/v2)
 BuildRequires:  go(go.yaml.in/yaml/v3)
 
 Requires:       go(github.com/go-openapi/jsonpointer)
 Requires:       go(github.com/go-openapi/jsonreference)
 Requires:       go(github.com/go-openapi/swag)
-Requires:       go(github.com/go-openapi/testify)
+Requires:       go(github.com/go-openapi/testify/v2)
+Requires:       go(github.com/go-openapi/testify/enable/yaml/v2)
 Requires:       go(go.yaml.in/yaml/v3)
 
 %description
