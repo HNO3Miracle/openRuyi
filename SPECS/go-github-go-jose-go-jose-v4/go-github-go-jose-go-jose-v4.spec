@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %define _name           go-jose
-%define go_import_path  github.com/go-jose/go-jose
+%define go_import_path  github.com/go-jose/go-jose/v4
 
 Name:           go-github-go-jose-go-jose-v4
 Version:        4.1.4
@@ -20,8 +20,6 @@ BuildSystem:    golangmodules
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
-
-Provides:       go(github.com/go-jose/go-jose/v4) = %{version}
 
 %description
 Package jose aims to provide an implementation of the Javascript Object

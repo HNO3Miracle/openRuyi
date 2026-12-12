@@ -13,7 +13,7 @@ Release:        %autorelease
 Summary:        failpoints for go
 License:        Apache-2.0
 URL:            https://github.com/etcd-io/gofail
-#!RemoteAsset
+#!RemoteAsset:  sha256:fb240f4fc060f74224146f14a2f64081e0c3133bde647466b74cbebf5000a4b7
 Source0:        https://github.com/etcd-io/gofail/archive/refs/tags/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    golangmodules
@@ -27,10 +27,14 @@ Provides:       go(go.etcd.io/gofail) = %{version}
 %description
 An implementation of failpoints for golang. Please read design.md for a deeper understanding.
 
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf integration/sleep
+
 %files
 %license LICENSE*
 %doc README*
 %{go_sys_gopath}/%{go_import_path}
 
 %changelog
-%{?autochangelog}
+%autochangelog

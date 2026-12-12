@@ -25,14 +25,15 @@ BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/hashicorp/go-uuid)
 BuildRequires:  go(github.com/stretchr/testify)
 
-Provides:       go(github.com/jcmturner/goidentity/v6) = %{version}
-Provides:       go(%{go_import_path}) = %{version}
-
 Requires:       go(github.com/hashicorp/go-uuid)
 
 %description
 Goidentity defines a standard interface for authenticated identities and
 their attributes.
+
+%prep -a
+# The v1 code has no go.mod and is not the released module.
+rm -f *.go
 
 %files
 %doc README.md

@@ -14,6 +14,7 @@
     %{go_import_path}/process
     %{go_import_path}/sensors
 }
+# The independently packaged /v3 module is not tested here.
 %define go_test_exclude_glob %{go_import_path}/v3*
 
 Name:           go-github-shirou-gopsutil
@@ -32,9 +33,6 @@ BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/stretchr/testify)
 BuildRequires:  go(github.com/tklauser/go-sysconf)
 BuildRequires:  go(golang.org/x/sys)
-
-Provides:       go(%{go_import_path}) = %{version}
-Provides:       go(%{go_import_path}/process) = %{version}
 
 Requires:       go(github.com/tklauser/go-sysconf)
 Requires:       go(golang.org/x/sys)

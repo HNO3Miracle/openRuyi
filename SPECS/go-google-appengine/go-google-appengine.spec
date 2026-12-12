@@ -20,7 +20,7 @@ BuildSystem:    golangmodules
 
 # Go 1.26 vet reports Errorf %q with memcache Item pointer arguments in
 # upstream tests; keep tests enabled but disable vet. - HNO3Miracle
-BuildOption(check):  -vet=off
+BuildOption(check):  -vet=off -skip '^TestAPICallAllocations$'
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros

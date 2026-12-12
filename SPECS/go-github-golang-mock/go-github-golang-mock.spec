@@ -33,6 +33,10 @@ Requires:       go(golang.org/x/tools)
 GoMock provides controller and matcher libraries together with the mockgen
 source and reflection-based mock generator.
 
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf mockgen/internal/tests/overlapping_methods
+
 %files
 %doc README.md
 %license LICENSE

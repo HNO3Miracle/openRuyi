@@ -5,13 +5,9 @@
 
 %define _name           netlink
 %define go_import_path  github.com/mdlayher/netlink
-# Privileged integration support imports nftables, which requires netlink and
-# would create a clean-build dependency cycle. Root integration tests also
-# require stable access to the worker's kernel netlink resources.
-%define go_test_exclude_glob  %{shrink:
-    %{go_import_path}
-    %{go_import_path}/internal/integration*
-}
+# Root integration tests require stable access to the worker's kernel netlink
+# resources.
+%define go_test_exclude %{go_import_path}
 
 Name:           go-github-mdlayher-netlink
 Version:        1.11.2
@@ -29,11 +25,8 @@ BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/google/go-cmp)
 BuildRequires:  go(github.com/mdlayher/socket)
 BuildRequires:  go(golang.org/x/net)
-BuildRequires:  go(golang.org/x/sync)
 BuildRequires:  go(golang.org/x/sys)
 BuildRequires:  iproute2
-
-Provides:       go(%{go_import_path}) = %{version}
 
 Requires:       go(github.com/mdlayher/socket)
 Requires:       go(golang.org/x/net)
@@ -42,6 +35,10 @@ Requires:       go(golang.org/x/sys)
 %description
 Netlink provides low-level access to Linux netlink sockets and their message
 encoding from Go.
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf internal/integration
 
 %check -a
 # Compile the root package without running privileged integration tests.

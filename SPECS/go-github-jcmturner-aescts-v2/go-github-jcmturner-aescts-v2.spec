@@ -24,11 +24,12 @@ BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/stretchr/testify)
 
-Provides:       go(github.com/jcmturner/aescts/v2) = %{version}
-Provides:       go(%{go_import_path}) = %{version}
-
 %description
 Aescts implements Kerberos-compatible AES ciphertext stealing modes for Go.
+
+%prep -a
+# The v1 code has no go.mod and is not the released module.
+rm -f *.go
 
 %files
 %doc README.md

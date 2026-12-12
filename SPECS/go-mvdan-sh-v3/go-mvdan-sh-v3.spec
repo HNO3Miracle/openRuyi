@@ -5,8 +5,6 @@
 
 %define _name           sh
 %define go_import_path  mvdan.cc/sh/v3
-# moreinterp is an independently versioned module outside the sh/v3 module.
-%define go_test_exclude_glob  %{go_import_path}/moreinterp*
 
 Name:           go-mvdan-sh-v3
 Version:        3.14.1
@@ -31,27 +29,23 @@ BuildRequires:  go(github.com/creack/pty)
 BuildRequires:  go(github.com/go-quicktest/qt)
 BuildRequires:  go(github.com/google/go-cmp)
 BuildRequires:  go(github.com/google/renameio/v2)
-BuildRequires:  go(github.com/kr/pretty)
-BuildRequires:  go(github.com/kr/text)
 BuildRequires:  go(github.com/rogpeppe/go-internal)
-BuildRequires:  go(golang.org/x/mod)
-BuildRequires:  go(golang.org/x/sync)
 BuildRequires:  go(golang.org/x/sys)
 BuildRequires:  go(golang.org/x/term)
-BuildRequires:  go(golang.org/x/tools)
 BuildRequires:  go(mvdan.cc/editorconfig)
 
 Provides:       go(%{go_import_path}) = %{version}
 
-Requires:       go(github.com/google/renameio/v2)
-Requires:       go(github.com/rogpeppe/go-internal)
 Requires:       go(golang.org/x/sys)
 Requires:       go(golang.org/x/term)
-Requires:       go(mvdan.cc/editorconfig)
 
 %description
 This package parses, formats, and interprets POSIX shell, Bash, and mksh syntax
 and supplies the libraries used by shfmt.
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf moreinterp
 
 %files
 %doc README.md

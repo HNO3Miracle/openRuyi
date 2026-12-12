@@ -24,23 +24,13 @@ Patch2000:      2000-fix-test-non-constant-fmt-errorf.patch
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
-BuildRequires:  go(github.com/francoispqt/gojay)
-BuildRequires:  go(github.com/json-iterator/go)
-BuildRequires:  go(github.com/josharian/intern)
-BuildRequires:  go(github.com/mailru/easyjson)
-BuildRequires:  go(github.com/pquerna/ffjson)
-BuildRequires:  go(github.com/segmentio/encoding)
-BuildRequires:  go(github.com/valyala/fastjson)
-BuildRequires:  go(github.com/wI2L/jettison)
-
-Provides:       go(github.com/goccy/go-json) = %{version}
-
-Requires:       go(github.com/francoispqt/gojay)
-Requires:       go(github.com/mailru/easyjson)
-Requires:       go(github.com/pquerna/ffjson)
 
 %description
 This package provides a fast JSON encoder and decoder for Go.
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf benchmarks
 
 %files
 %doc CHANGELOG.md

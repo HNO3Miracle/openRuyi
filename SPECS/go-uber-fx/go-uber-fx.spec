@@ -32,19 +32,19 @@ BuildRequires:  go(go.uber.org/goleak)
 BuildRequires:  go(go.uber.org/multierr)
 BuildRequires:  go(go.uber.org/zap)
 BuildRequires:  go(golang.org/x/sys)
-BuildRequires:  go(golang.org/x/tools)
-
-Provides:       go(%{go_import_path}) = %{version}
 
 Requires:       go(go.uber.org/dig)
 Requires:       go(go.uber.org/multierr)
 Requires:       go(go.uber.org/zap)
 Requires:       go(golang.org/x/sys)
-Requires:       go(golang.org/x/tools)
 
 %description
 Fx is a dependency injection framework for assembling Go applications from
 reusable, composable modules.
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf docs internal/e2e tools
 
 %files
 %doc README.md

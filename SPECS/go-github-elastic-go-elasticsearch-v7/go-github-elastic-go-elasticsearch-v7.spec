@@ -17,9 +17,6 @@ Source0:        https://github.com/elastic/go-elasticsearch/archive/v%{version}.
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
-# Replace the removed x/crypto/ssh/terminal package with its maintained x/term
-# successor in the repository's build tooling.
-Patch2000:      2000-internal-build-use-x-term-for-terminal-detection.patch
 # Keep the fingerprint fixture valid without changing production TLS checks.
 Patch2001:      2001-use-fixture-time-for-fingerprint-test.patch
 
@@ -28,20 +25,14 @@ BuildOption(check):  -vet=off
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
-BuildRequires:  go(github.com/alecthomas/chroma)
-BuildRequires:  go(github.com/davecgh/go-spew)
-BuildRequires:  go(github.com/dlclark/regexp2)
-BuildRequires:  go(github.com/spf13/cobra)
-BuildRequires:  go(github.com/stretchr/testify)
-BuildRequires:  go(golang.org/x/term)
-BuildRequires:  go(golang.org/x/tools)
-BuildRequires:  go(gopkg.in/yaml.v2)
-
-Provides:       go(%{go_import_path}) = %{version}
 
 %description
 Go-elasticsearch is the official Go client for Elasticsearch. This package
 provides the version 7 API.
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf esapi/test internal/build
 
 %files
 %doc README.md

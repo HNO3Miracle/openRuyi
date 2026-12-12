@@ -6,10 +6,6 @@
 
 %define _name           getopt
 %define go_import_path  github.com/pborman/getopt
-# Nested Go modules have their own module path/dependencies; skip them in
-# %check so the parent package does not try to test unrelated internal tools.
-# - HNO3Miracle
-%define go_test_exclude_glob %{go_import_path}/v2*
 
 Name:           go-github-pborman-getopt
 Version:        1.1.0
@@ -29,11 +25,13 @@ Patch2000:      2000-fix-non-constant-fprintf-format.patch
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 
-Provides:       go(github.com/pborman/getopt) = %{version}
-
 %description
 Package getopt provides traditional getopt-style command-line option
 processing for Go programs.
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf v2
 
 %files
 %doc README.md

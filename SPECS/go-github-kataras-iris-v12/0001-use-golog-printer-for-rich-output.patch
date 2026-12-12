@@ -1,0 +1,39 @@
+--- a/core/router/handler_debug.go
++++ b/core/router/handler_debug.go
+@@ -5,6 +5,7 @@
+ 	"time"
+ 
+ 	"github.com/kataras/golog"
++	"github.com/kataras/golog/printer"
+ 	"github.com/kataras/pio"
+ )
+ 
+@@ -58,7 +59,7 @@
+ 		// Replace that in order to not transfer it to the log handler (e.g. json)
+ 		// logger.Debugf("API: %d registered %s (", len(registeredRoutes), tr)
+ 		// with:
+-		pio.WriteRich(logger.Printer, debugLevel.Title, debugLevel.ColorCode, debugLevel.Style...)
++		printer.WriteRich(logger.Printer, debugLevel.Title, debugLevel.ColorCode, debugLevel.Style...)
+ 		fmt.Fprintf(logger.Printer, " %s %sAPI: %d registered %s (", time.Now().Format(logger.TimeFormat), logger.Prefix, len(registeredRoutes)-noLogCount, tr)
+ 		//
+ 		logger.NewLine = bckpNewLine
+--- a/iris.go
++++ b/iris.go
+@@ -559,7 +559,7 @@
+ 
+ 	// check if different ErrorLog provided, if not bind it with the framework's logger.
+ 	if srv.ErrorLog == nil {
+-		serverLogger := newCustomHostServerLogger(app.logger.Printer.Output, app.config.IgnoreServerErrors)
++		serverLogger := newCustomHostServerLogger(app.logger.Printer, app.config.IgnoreServerErrors)
+ 		srv.ErrorLog = log.New(serverLogger, serverLoggerPrefix, 0)
+ 	}
+ 
+@@ -584,7 +584,7 @@
+ 	// the below schedules some tasks that will run among the server
+ 
+ 	if !app.config.DisableStartupLog {
+-		printer := app.logger.Printer.Output
++		printer := app.logger.Printer
+ 		hostPrinter := host.WriteStartupLogOnServe(printer)
+ 		if len(app.Hosts) == 0 { // print the version info on the first running host.
+ 			su.RegisterOnServe(func(h host.TaskHost) {

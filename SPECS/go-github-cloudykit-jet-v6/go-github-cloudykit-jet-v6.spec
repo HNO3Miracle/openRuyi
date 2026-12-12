@@ -5,9 +5,9 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %define _name           jet
-%define go_import_path  github.com/CloudyKit/jet
+%define go_import_path  github.com/CloudyKit/jet/v6
 
-Name:           go-github-cloudykit-jet
+Name:           go-github-cloudykit-jet-v6
 Version:        6.3.2
 Release:        %autorelease
 Summary:        Jet Template Engine for Go
@@ -21,6 +21,8 @@ BuildSystem:    golangmodules
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/CloudyKit/fastprinter)
+
+Requires:       go(github.com/CloudyKit/fastprinter)
 
 %description
 Jet is a template engine developed to be easy to use, powerful, dynamic,
