@@ -1,0 +1,115 @@
+From 506866ac260fa823c4c94747e14b920ccf0d2961 Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Mon, 21 Dec 2026 13:45:49 +0800
+Subject: [PATCH] test: adapt to the encoding/json changes in Go 1.27
+
+Go 1.27 implements encoding/json with JSON v2 by default. It writes the
+replacement character without escaping it and doesn't call UnmarshalJSON
+for map keys. jsoniter keeps the old behavior, so tests that compare both
+results fail.
+
+Compare the decoded strings, and check the date map keys against the
+expected value instead of the standard library.
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+---
+ value_tests/invalid_test.go |  7 +++++-
+ value_tests/map_test.go     | 49 +++++++++++++++++++++++++------------
+ 2 files changed, 40 insertions(+), 16 deletions(-)
+
+diff --git a/value_tests/invalid_test.go b/value_tests/invalid_test.go
+index 2afbffd..7d6c939 100644
+--- a/value_tests/invalid_test.go
++++ b/value_tests/invalid_test.go
+@@ -156,7 +156,12 @@ func Test_invalid_number(t *testing.T) {
+ 	should.Nil(err)
+ 	result2, err := json.Marshal(invalidStr)
+ 	should.Nil(err)
+-	should.Equal(string(result2), string(result))
++	// Go 1.27 writes the replacement character as is instead of escaping it,
++	// so compare the decoded strings.
++	var decoded, decoded2 string
++	should.Nil(json.Unmarshal(result, &decoded))
++	should.Nil(json.Unmarshal(result2, &decoded2))
++	should.Equal(decoded2, decoded)
+ }
+ 
+ func Test_valid(t *testing.T) {
+diff --git a/value_tests/map_test.go b/value_tests/map_test.go
+index 02a1895..4be22fd 100644
+--- a/value_tests/map_test.go
++++ b/value_tests/map_test.go
+@@ -4,7 +4,11 @@ import (
+ 	"encoding/json"
+ 	"fmt"
+ 	"math/big"
++	"testing"
+ 	"time"
++
++	"github.com/json-iterator/go"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ func init() {
+@@ -43,21 +47,7 @@ func init() {
+ 		ptr:   (*map[string]*json.RawMessage)(nil),
+ 		input: "{\"test\":[{\"key\":\"value\"}]}",
+ 	}, unmarshalCase{
+-		ptr: (*map[Date]bool)(nil),
+-		input: `{
+-        "2018-12-12": true,
+-        "2018-12-13": true,
+-        "2018-12-14": true
+-    	}`,
+-	}, unmarshalCase{
+-		ptr: (*map[Date2]bool)(nil),
+-		input: `{
+-        "2018-12-12": true,
+-        "2018-12-13": true,
+-        "2018-12-14": true
+-    	}`,
+-	}, unmarshalCase{
+-		ptr: (*map[customKey]string)(nil),
++		ptr:   (*map[customKey]string)(nil),
+ 		input: `{"foo": "bar"}`,
+ 	})
+ }
+@@ -72,6 +62,35 @@ func (ms MyString) Hello() string {
+ 	return string(ms)
+ }
+ 
++// Go 1.27 no longer calls UnmarshalJSON for map keys in encoding/json, so check
++// the result directly instead of comparing it with the standard library.
++func Test_unmarshal_map_key_with_unmarshal_json(t *testing.T) {
++	input := []byte(`{
++        "2018-12-12": true,
++        "2018-12-13": true,
++        "2018-12-14": true
++    	}`)
++
++	t.Run("pointer receiver", func(t *testing.T) {
++		should := require.New(t)
++		var obj map[Date]bool
++		should.NoError(jsoniter.ConfigCompatibleWithStandardLibrary.Unmarshal(input, &obj))
++		expected := map[Date]bool{}
++		for day := 12; day <= 14; day++ {
++			expected[Date{time.Date(2018, 12, day, 0, 0, 0, 0, time.UTC)}] = true
++		}
++		should.Equal(expected, obj)
++	})
++
++	t.Run("value receiver", func(t *testing.T) {
++		should := require.New(t)
++		var obj map[Date2]bool
++		should.NoError(jsoniter.ConfigCompatibleWithStandardLibrary.Unmarshal(input, &obj))
++		// The value receiver discards the parsed date, so all keys are equal.
++		should.Equal(map[Date2]bool{{}: true}, obj)
++	})
++}
++
+ type Date struct {
+ 	time.Time
+ }
+-- 
+2.53.0
+

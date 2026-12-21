@@ -18,13 +18,15 @@ Release:        %autorelease
 Summary:        A high-performance 100% compatible drop-in replacement of "encoding/json"
 License:        MIT
 URL:            https://github.com/json-iterator/go
-#!RemoteAsset
+#!RemoteAsset:  sha256:ff70e539fd919da757a2f3a530a053e7577cb4d7e2824fc1058d3abbefbb523e
 Source0:        https://github.com/json-iterator/go/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
 # https://sources.debian.org/src/golang-github-json-iterator-go/1.1.12-2/debian/patches/0001-Skip-test-for-encoding-b-and-f.patch
-Patch0:         2000-Skip-test-for-encoding-b-and-f.patch
+Patch2000:      2000-Skip-test-for-encoding-b-and-f.patch
+# Go 1.27 implements encoding/json with JSON v2, which behaves differently.
+Patch2001:      2001-adapt-tests-to-go-1.27-encoding-json.patch
 
 BuildOption(prep):  -n %{_name}-%{version}
 BuildOption(check):  -vet=off
@@ -55,4 +57,4 @@ replacement of "encoding/json"
 %{go_sys_gopath}/%{go_import_path}
 
 %changelog
-%{?autochangelog}
+%autochangelog
