@@ -1,0 +1,85 @@
+From c26d275e7ef5c358a083f56c89ba4afd17652941 Mon Sep 17 00:00:00 2001
+From: Dave Shanley <dave@quobix.com>
+Date: Mon, 28 Sep 2026 23:04:01 -0400
+Subject: [PATCH] tests: stop relying on json.Marshal rejecting
+ map[interface{}]interface{}
+
+Go 1.27 accepts such maps, so use a channel as the value that cannot be
+marshaled.
+
+Fixes #323
+
+(cherry picked from commit f1403105033c9da2d7833cadb18815faf4ac4f1e)
+[Xiang'ao Liu: keep only the test change for Go 1.27]
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+---
+ schema_validation/validate_document_test.go | 22 ++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/schema_validation/validate_document_test.go b/schema_validation/validate_document_test.go
+index 662d110..fe8f412 100644
+--- a/schema_validation/validate_document_test.go
++++ b/schema_validation/validate_document_test.go
+@@ -181,19 +181,23 @@ x-values:
+ 	assert.Empty(t, errors[0].SchemaValidationErrors)
+ }
+ 
++// unmarshalableJSONValue is a value encoding/json rejects on every supported Go version. Maps with
++// non-string keys are not: Go 1.27 marshals map[interface{}]interface{}{1: "one"} as {"1":"one"}.
++func unmarshalableJSONValue() chan int {
++	return make(chan int)
++}
++
+ func TestNormalizeJSON_ReturnsMarshalError(t *testing.T) {
+ 	payload := map[string]interface{}{
+ 		"openapi": "3.1.0",
+-		"invalid": map[interface{}]interface{}{
+-			1: "one",
+-		},
++		"invalid": unmarshalableJSONValue(),
+ 	}
+ 
+ 	normalized, err := normalizeJSON(payload)
+ 
+ 	assert.Nil(t, normalized)
+ 	assert.Error(t, err)
+-	assert.Contains(t, err.Error(), "unsupported type: map[interface {}]interface {}")
++	assert.Contains(t, err.Error(), "unsupported type: chan int")
+ }
+ 
+ func TestValidateDocument_NormalizationErrorDoesNotValidateNil(t *testing.T) {
+@@ -206,9 +210,7 @@ paths: {}`
+ 	doc, _ := libopenapi.NewDocument([]byte(spec))
+ 	badSpecJSON := map[string]interface{}{
+ 		"openapi": "3.1.0",
+-		"invalid": map[interface{}]interface{}{
+-			1: "one",
+-		},
++		"invalid": unmarshalableJSONValue(),
+ 	}
+ 	info := doc.GetSpecInfo()
+ 	// the JSON view is built lazily behind a sync.Once; latch it before
+@@ -224,7 +226,7 @@ paths: {}`
+ 	assert.Len(t, errors, 1)
+ 	assert.Equal(t, "OpenAPI document validation failed", errors[0].Message)
+ 	assert.Contains(t, errors[0].Reason, "cannot be converted to JSON")
+-	assert.Contains(t, errors[0].Reason, "unsupported type: map[interface {}]interface {}")
++	assert.Contains(t, errors[0].Reason, "unsupported type: chan int")
+ 	assert.NotContains(t, errors[0].Reason, "got null, want object")
+ 	assert.Empty(t, errors[0].SchemaValidationErrors)
+ }
+@@ -239,9 +241,7 @@ paths: {}`
+ 	doc, _ := libopenapi.NewDocument([]byte(spec))
+ 	badSpecJSON := map[string]interface{}{
+ 		"openapi": "3.1.0",
+-		"invalid": map[interface{}]interface{}{
+-			1: "one",
+-		},
++		"invalid": unmarshalableJSONValue(),
+ 	}
+ 	corrupt := []byte(`{not valid json!!!}`)
+ 	info := doc.GetSpecInfo()
+-- 
+2.53.0
+

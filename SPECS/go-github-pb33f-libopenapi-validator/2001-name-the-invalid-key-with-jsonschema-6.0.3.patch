@@ -1,0 +1,38 @@
+From 79083249b21a46e040348b5a6c057200ba78caa6 Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Mon, 21 Dec 2026 13:43:56 +0800
+Subject: [PATCH] fix: name the invalid key with jsonschema 6.0.3
+
+jsonschema 6.0.3 reports the parent object as the location of a
+propertyNames error. Before that the location was empty, which made the
+validator use its fallback to find the invalid key. The fallback is now
+skipped and the error only says "validation failed".
+
+Use the fallback for all propertyNames errors.
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+---
+ schema_validation/validate_document.go | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/schema_validation/validate_document.go b/schema_validation/validate_document.go
+index 02f838d..39e566d 100644
+--- a/schema_validation/validate_document.go
++++ b/schema_validation/validate_document.go
+@@ -364,8 +364,12 @@ func ValidateOpenAPIDocumentWithPrecompiled(doc libopenapi.Document, compiledSch
+ 						OriginalJsonSchemaError: jk,
+ 					}
+ 
++					// since jsonschema v6.0.3, property name errors are located at the parent object, so
++					// the location alone doesn't tell which key is invalid.
++					isPropertyName := propertyInfo != nil && strings.HasSuffix(er.KeywordLocation, "/propertyNames")
++
+ 					// if we have a location within the schema, add it to the error
+-					if located != nil {
++					if located != nil && !isPropertyName {
+ 						line := located.Line
+ 						// if the located node is a map or an array, then the actual human interpretable
+ 						// line on which the violation occurred is the line of the key, not the value.
+-- 
+2.53.0
+

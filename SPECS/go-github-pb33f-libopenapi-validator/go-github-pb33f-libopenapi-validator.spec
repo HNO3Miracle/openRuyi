@@ -18,9 +18,14 @@ Source0:        https://github.com/pb33f/libopenapi-validator/archive/v%{version
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
+# Go 1.27 can marshal map[interface{}]interface{}. Test change taken from upstream.
+# https://github.com/pb33f/libopenapi-validator/commit/f1403105033c9da2d7833cadb18815faf4ac4f1e
+Patch1000:      1000-tests-stop-relying-on-json-marshal-rejecting-maps.patch
 # Keep schema-loading tests offline by directing them to their mock servers.
 # https://github.com/pb33f/libopenapi-validator/pull/311
 Patch2000:      2000-tests-use-mock-servers-for-schema-loading.patch
+# Keep naming the invalid key in document errors with jsonschema 6.0.3.
+Patch2001:      2001-name-the-invalid-key-with-jsonschema-6.0.3.patch
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
