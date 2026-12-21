@@ -22,6 +22,8 @@ BuildSystem:    golangmodules
 # Backport upstream commit ad0b815 to deflake proxy unit tests.
 # https://github.com/gorilla/websocket/commit/ad0b815061a606d1f16de28f405996d586bc9738
 Patch1000:      1000-deflake-proxy-unit-tests.patch
+# Go 1.27 closes the connection after CONNECT unless the handler hijacks it.
+Patch2000:      2000-tunnel-connect-requests-in-proxy-dial-tests.patch
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros

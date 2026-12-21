@@ -1,0 +1,57 @@
+From ec0caf7d0e884fbf46871305d2d5cb5ec0dd1806 Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Mon, 21 Dec 2026 13:45:49 +0800
+Subject: [PATCH] test: tunnel CONNECT requests in proxy dial tests
+
+The tests answer CONNECT with 200 OK and expect the HTTP server to keep
+serving requests on the same connection. Since Go 1.27, net/http closes
+the connection after a CONNECT request unless the handler hijacks it.
+
+Use the existing test proxy handler to set up a real tunnel.
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+---
+ client_server_test.go | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/client_server_test.go b/client_server_test.go
+index e4546ae..30cf859 100644
+--- a/client_server_test.go
++++ b/client_server_test.go
+@@ -175,6 +175,7 @@ func TestProxyDial(t *testing.T) {
+ 	cstDialer.Proxy = http.ProxyURL(surl)
+ 
+ 	connect := false
++	proxyHandler := newProxyHandler(t)
+ 	origHandler := s.Server.Config.Handler
+ 
+ 	// Capture the request Host header.
+@@ -182,7 +183,7 @@ func TestProxyDial(t *testing.T) {
+ 		func(w http.ResponseWriter, r *http.Request) {
+ 			if r.Method == http.MethodConnect {
+ 				connect = true
+-				w.WriteHeader(http.StatusOK)
++				proxyHandler.ServeHTTP(w, r)
+ 				return
+ 			}
+ 
+@@ -213,6 +214,7 @@ func TestProxyAuthorizationDial(t *testing.T) {
+ 	cstDialer.Proxy = http.ProxyURL(surl)
+ 
+ 	connect := false
++	proxyHandler := newProxyHandler(t)
+ 	origHandler := s.Server.Config.Handler
+ 
+ 	// Capture the request Host header.
+@@ -222,7 +224,7 @@ func TestProxyAuthorizationDial(t *testing.T) {
+ 			expectedProxyAuth := "Basic " + base64.StdEncoding.EncodeToString([]byte("username:password"))
+ 			if r.Method == http.MethodConnect && proxyAuth == expectedProxyAuth {
+ 				connect = true
+-				w.WriteHeader(http.StatusOK)
++				proxyHandler.ServeHTTP(w, r)
+ 				return
+ 			}
+ 
+-- 
+2.53.0
+
