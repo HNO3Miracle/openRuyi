@@ -6,9 +6,6 @@
 
 %define _name           asm
 %define go_import_path  github.com/segmentio/asm
-# build/* packages are generator helpers and fail with the current cpu feature API;
-# runtime packages such as base64/keyset are still tested. - HNO3Miracle
-%define go_test_exclude_glob github.com/segmentio/asm/build*
 
 Name:           go-github-segmentio-asm
 Version:        1.2.1
@@ -23,17 +20,19 @@ BuildSystem:    golangmodules
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
-BuildRequires:  go(github.com/mmcloughlin/avo)
 BuildRequires:  go(golang.org/x/sys)
 
 Provides:       go(github.com/segmentio/asm) = %{version}
 
-Requires:       go(github.com/mmcloughlin/avo)
 Requires:       go(golang.org/x/sys)
 
 %description
 asm provides Go implementations of performance-sensitive algorithms optimized
 to use modern CPU features and instruction sets.
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf build
 
 %files
 %doc CONTRIBUTING.md

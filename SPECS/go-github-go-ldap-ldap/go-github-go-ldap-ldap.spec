@@ -27,16 +27,16 @@ BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/Azure/go-ntlmssp)
 BuildRequires:  go(github.com/go-asn1-ber/asn1-ber)
 BuildRequires:  go(github.com/google/uuid)
+BuildRequires:  go(github.com/jcmturner/gokrb5/v8)
 BuildRequires:  go(github.com/stretchr/testify)
 BuildRequires:  go(golang.org/x/crypto)
 
-Provides:       go(github.com/go-ldap/ldap) = %{version}
 # The v3.4.x archive stores the module in v3/; MinIO pkg/v3 imports /v3.
-Provides:       go(github.com/go-ldap/ldap/v3) = %{version}
 
 Requires:       go(github.com/Azure/go-ntlmssp)
 Requires:       go(github.com/go-asn1-ber/asn1-ber)
 Requires:       go(github.com/google/uuid)
+Requires:       go(github.com/jcmturner/gokrb5/v8)
 Requires:       go(golang.org/x/crypto)
 
 %description

@@ -6,8 +6,6 @@
 %define _name           ultraviolet
 %define go_import_path  github.com/charmbracelet/ultraviolet
 %define commit_id       6b8d4baf91b4c933e6613b0eefc8f180f6eda002
-# Conformance oracle tests require the unshipped go.mitchellh.com/libghostty package.
-%define go_test_exclude %{go_import_path}/internal/conformance
 
 Name:           go-github-charmbracelet-ultraviolet
 Version:        0+git20261128.6b8d4ba
@@ -32,8 +30,6 @@ BuildRequires:  go(github.com/xo/terminfo)
 BuildRequires:  go(golang.org/x/sync)
 BuildRequires:  go(golang.org/x/sys)
 
-Provides:       go(github.com/charmbracelet/ultraviolet) = %{version}
-
 Requires:       go(github.com/charmbracelet/colorprofile)
 Requires:       go(github.com/charmbracelet/x)
 Requires:       go(github.com/clipperhouse/uax29/v2)
@@ -50,6 +46,8 @@ renderer, and constraint-based layout primitives for building terminal user
 interfaces in Go.
 
 %prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf examples internal/conformance
 # examples/ imports lipgloss/v2 (circular) and charmbracelet/x/mosaic (unshipped
 # x/image/draw); remove non-library example programs before testing and install.
 rm -rf examples

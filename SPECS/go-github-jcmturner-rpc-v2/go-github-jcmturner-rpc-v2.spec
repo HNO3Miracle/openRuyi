@@ -26,13 +26,16 @@ BuildRequires:  go(github.com/stretchr/testify)
 BuildRequires:  go(golang.org/x/net)
 
 Provides:       go(github.com/jcmturner/rpc/v2) = %{version}
-Provides:       go(%{go_import_path}) = %{version}
 
 Requires:       go(golang.org/x/net)
 
 %description
 Rpc implements Microsoft RPC data types and Network Data Representation
 encoding for Go.
+
+%prep -a
+# The v1 code has no go.mod and is not the released module.
+rm -rf examples mstypes ndr
 
 %files
 %doc README.md

@@ -6,12 +6,9 @@
 
 %define _name           json-patch
 %define go_import_path  gopkg.in/evanphx/json-patch.v4
-# The archive also contains command and v5 packages using github.com import
-# paths; they are not part of this gopkg.in v4 library package. - HNO3Miracle
-%define go_test_exclude_glob %{shrink:
-    %{go_import_path}/cmd*
-    %{go_import_path}/v5*
-}
+# The command uses the github.com import path; it is not part of this gopkg.in
+# v4 library package. - HNO3Miracle
+%define go_test_exclude_glob %{go_import_path}/cmd*
 
 Name:           go-gopkg-evanphx-json-patch.v4
 Version:        4.13.0
@@ -30,10 +27,12 @@ BuildOption(check):  -vet=off
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 
-Provides:       go(gopkg.in/evanphx/json-patch.v4) = %{version}
-
 %description
 This package provides the Go library gopkg.in/evanphx/json-patch.v4.
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf v5
 
 %files
 %doc README.md

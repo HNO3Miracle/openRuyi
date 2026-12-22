@@ -6,8 +6,6 @@
 
 %define _name           log
 %define go_import_path  github.com/phuslu/log
-# The otel submodule targets otel/log v0.20 API; the packaged otel 1.46 no longer matches.
-%define go_test_exclude %{go_import_path}/otel
 
 Name:           go-github-phuslu-log
 Version:        1.0.132
@@ -25,21 +23,14 @@ Patch2000:      2000-select-the-matching-file-writer-output.patch
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
-BuildRequires:  go(go.opentelemetry.io/auto/sdk)
-BuildRequires:  go(go.opentelemetry.io/otel)
-BuildRequires:  go(go.opentelemetry.io/otel/exporters/stdout/stdoutlog)
-BuildRequires:  go(go.opentelemetry.io/otel/sdk/log)
-
-Provides:       go(github.com/phuslu/log) = %{version}
-
-Requires:       go(go.opentelemetry.io/auto/sdk)
-Requires:       go(go.opentelemetry.io/otel)
-Requires:       go(go.opentelemetry.io/otel/exporters/stdout/stdoutlog)
-Requires:       go(go.opentelemetry.io/otel/sdk/log)
 
 %description
 Phuslu log provides high-performance structured logging, console and rotating
 file writers, and standard-library logging integration.
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf otel
 
 %files
 %doc README.md

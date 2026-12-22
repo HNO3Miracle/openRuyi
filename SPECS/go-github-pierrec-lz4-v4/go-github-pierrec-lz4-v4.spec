@@ -7,8 +7,6 @@
 
 %define _name           lz4
 %define go_import_path  github.com/pierrec/lz4/v4
-# TODO: this specific needs a lot of unpackaged build dependencies..
-%define go_test_exclude_glob github.com/pierrec/lz4/v4/cmd*
 
 Name:           go-github-pierrec-lz4-v4
 Version:        4.1.30
@@ -29,14 +27,16 @@ BuildOption(prep):  -n %{_name}-%{version}
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 
-Provides:       go(github.com/pierrec/lz4/v4) = %{version}
-
 %description
 This package provides a streaming interface to LZ4 data streams
 (http://fastcompression.blogspot.fr/2013/04/lz4-streaming-format-
 final.html) as well as low level compress and uncompress functions for
 LZ4 data blocks. The implementation is based on the reference C one
 (https://github.com/lz4/lz4).
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf cmd/lz4c fuzz/*.go
 
 %files
 %license LICENSE*

@@ -13,10 +13,13 @@ Release:        %autorelease
 Summary:        gRPC to JSON proxy generator following the gRPC HTTP spec
 License:        BSD-3-Clause
 URL:            https://github.com/grpc-ecosystem/grpc-gateway
-#!RemoteAsset
+#!RemoteAsset:  sha256:1d4f949bf463e324632653082012dba2d4b25e58e70584fedbdad7a626e2d445
 Source0:        https://github.com/grpc-ecosystem/grpc-gateway/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    golangmodules
+
+# Go 1.27 vet rejects Errorf formats in the genopenapi tests.
+BuildOption(check):  -vet=off
 
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
@@ -48,4 +51,4 @@ same time.
 %{go_sys_gopath}/%{go_import_path}
 
 %changelog
-%{?autochangelog}
+%autochangelog

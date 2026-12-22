@@ -3,8 +3,16 @@
 #
 # SPDX-License-Identifier: MulanPSL-2.0
 
-%define _name           dd-sdk-go-testing
+%global go2spec_combine 1
 %define go_import_path  github.com/DataDog/dd-sdk-go-testing
+
+%global go_submodules %{expand:
+github.com/DataDog/dd-sdk-go-testing 0.0.3
+github.com/DataDog/dd-sdk-go-testing/ginkgo 0+git20261213.83985de
+}
+
+# The ginkgo examples need github.com/onsi/ginkgo/example, which is not packaged.
+%global go_test_exclude github.com/DataDog/dd-sdk-go-testing/ginkgo
 
 Name:           go-github-datadog-dd-sdk-go-testing
 Version:        0.0.3
@@ -12,61 +20,49 @@ Release:        %autorelease
 Summary:        Datadog CI visibility SDK for Go tests
 License:        Apache-2.0 OR BSD-3-Clause
 URL:            https://github.com/DataDog/dd-sdk-go-testing
-#!RemoteAsset:  sha256:9df217be8c839fcf4fa6af6b2d029f949c8347ebe29fde92704c56beac5f4b75
-Source0:        https://github.com/DataDog/dd-sdk-go-testing/archive/v%{version}.tar.gz#/%{_name}-%{version}.tar.gz
+# Module: github.com/DataDog/dd-sdk-go-testing@v0.0.3
+#!RemoteAsset:  sha256:d9acbb1333697f80dad6be4fb7587289e4ea1962f392e535d1132be7b1b1bec4
+Source0:        https://proxy.golang.org/github.com/!data!dog/dd-sdk-go-testing/@v/v0.0.3.zip#/module-0-v0.0.3.zip
+# Module: github.com/DataDog/dd-sdk-go-testing/ginkgo@v0.0.0-20221108143734-83985de9821f
+#!RemoteAsset:  sha256:1cea96e9ac4dafa987bb73c1338266b441f085ffd2c689e2af7b11d2f2d0e70a
+Source1:        https://proxy.golang.org/github.com/!data!dog/dd-sdk-go-testing/ginkgo/@v/v0.0.0-20221108143734-83985de9821f.zip#/module-1-v0.0.0-20221108143734-83985de9821f.zip
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
-BuildRequires:  go
-BuildRequires:  go-rpm-macros
-# For tests
 BuildRequires:  git
-
-BuildRequires:  go(github.com/Microsoft/go-winio)
-BuildRequires:  go(github.com/google/uuid)
+BuildRequires:  go >= 1.19
+BuildRequires:  go-rpm-macros >= 0.4
 BuildRequires:  go(github.com/mitchellh/go-homedir)
-BuildRequires:  go(github.com/onsi/ginkgo)
 BuildRequires:  go(github.com/onsi/ginkgo/v2)
+BuildRequires:  go(github.com/onsi/ginkgo/v2/dsl/reporting)
 BuildRequires:  go(github.com/onsi/gomega)
-BuildRequires:  go(github.com/philhofer/fwd)
-BuildRequires:  go(golang.org/x/sys)
-BuildRequires:  go(golang.org/x/time)
-BuildRequires:  go(gopkg.in/DataDog/dd-trace-go.v1)
+BuildRequires:  go(gopkg.in/DataDog/dd-trace-go.v1/ddtrace)
+BuildRequires:  go(gopkg.in/DataDog/dd-trace-go.v1/ddtrace/ext)
+BuildRequires:  go(gopkg.in/DataDog/dd-trace-go.v1/ddtrace/mocktracer)
+BuildRequires:  go(gopkg.in/DataDog/dd-trace-go.v1/ddtrace/tracer)
 
-Provides:       go(%{go_import_path}) = %{version}
-
-Requires:       go(github.com/Microsoft/go-winio)
-Requires:       go(github.com/google/uuid)
 Requires:       go(github.com/mitchellh/go-homedir)
-Requires:       go(github.com/onsi/ginkgo)
 Requires:       go(github.com/onsi/ginkgo/v2)
-Requires:       go(github.com/onsi/gomega)
-Requires:       go(github.com/philhofer/fwd)
-Requires:       go(golang.org/x/sys)
-Requires:       go(golang.org/x/time)
-Requires:       go(gopkg.in/DataDog/dd-trace-go.v1)
+Requires:       go(github.com/onsi/ginkgo/v2/dsl/reporting)
+Requires:       go(gopkg.in/DataDog/dd-trace-go.v1/ddtrace)
+Requires:       go(gopkg.in/DataDog/dd-trace-go.v1/ddtrace/ext)
+Requires:       go(gopkg.in/DataDog/dd-trace-go.v1/ddtrace/tracer)
 
 %description
 This SDK instruments Go tests for Datadog CI visibility and propagates test
 trace context to instrumented application requests.
 
-%check
+%check -p
 # The SDK's tests validate metadata discovered from the current Git checkout.
-git init
+git init -q
 git config user.name "OBS Builder"
 git config user.email "obs-builder@localhost"
 git remote add origin https://github.com/DataDog/dd-sdk-go-testing.git
 git add .
-git commit -m "OBS test source"
-%buildsystem_golangmodules_check
-
-# The Ginkgo integration is a nested module in the same repository snapshot.
-cd %{_builddir}/go/src/%{go_import_path}/ginkgo
-%{__go} test %{shrink:%{go_test_flags_default}} ./...
+git commit -q -m "OBS test source"
 
 %files
-%doc README.md
-%license LICENSE*
+%license _go_licenses/*
 %{go_sys_gopath}/%{go_import_path}
 
 %changelog

@@ -19,64 +19,23 @@ Source0:        https://github.com/DataDog/datadog-api-client-go/archive/v%{vers
 BuildArch:      noarch
 BuildSystem:    golangmodules
 
-# clockwork 0.5 replaced the FakeClock interface with a concrete pointer type.
-Patch2000:      2000-tests-use-concrete-FakeClock-pointer.patch
-
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
-BuildRequires:  go(github.com/DataDog/datadog-go)
-BuildRequires:  go(github.com/DataDog/dd-sdk-go-testing)
-BuildRequires:  go(github.com/DataDog/sketches-go)
 BuildRequires:  go(github.com/DataDog/zstd)
-BuildRequires:  go(github.com/Microsoft/go-winio)
-BuildRequires:  go(github.com/cucumber/gherkin-go/v13)
-BuildRequires:  go(github.com/cucumber/messages-go/v12)
-BuildRequires:  go(github.com/davecgh/go-spew)
-BuildRequires:  go(github.com/go-bdd/gobdd)
-BuildRequires:  go(github.com/goccy/go-json)
-BuildRequires:  go(github.com/gofrs/uuid)
-BuildRequires:  go(github.com/gogo/protobuf)
-BuildRequires:  go(github.com/golang/mock)
-BuildRequires:  go(github.com/golang/protobuf)
-BuildRequires:  go(github.com/google/go-cmp)
 BuildRequires:  go(github.com/google/uuid)
-BuildRequires:  go(github.com/h2non/parth)
-BuildRequires:  go(github.com/jonboulle/clockwork)
-BuildRequires:  go(github.com/mitchellh/go-homedir)
-BuildRequires:  go(github.com/opentracing/opentracing-go)
-BuildRequires:  go(github.com/philhofer/fwd)
-BuildRequires:  go(github.com/pkg/errors)
-BuildRequires:  go(github.com/pmezard/go-difflib)
-BuildRequires:  go(github.com/stretchr/objx)
-BuildRequires:  go(github.com/stretchr/testify)
-BuildRequires:  go(github.com/tinylib/msgp)
-BuildRequires:  go(golang.org/x/net)
 BuildRequires:  go(golang.org/x/oauth2)
-BuildRequires:  go(golang.org/x/sys)
-BuildRequires:  go(golang.org/x/time)
-BuildRequires:  go(golang.org/x/xerrors)
-BuildRequires:  go(google.golang.org/appengine)
-BuildRequires:  go(google.golang.org/protobuf)
-BuildRequires:  go(gopkg.in/DataDog/dd-trace-go.v1)
-BuildRequires:  go(gopkg.in/dnaeon/go-vcr.v3)
-BuildRequires:  go(gopkg.in/h2non/gock.v1)
-BuildRequires:  go(gopkg.in/yaml.v3)
-BuildRequires:  go(gotest.tools)
-
-Provides:       go(%{go_import_path}) = %{version}
 
 Requires:       go(github.com/DataDog/zstd)
-Requires:       go(github.com/goccy/go-json)
-Requires:       go(github.com/golang/protobuf)
 Requires:       go(github.com/google/uuid)
-Requires:       go(golang.org/x/net)
 Requires:       go(golang.org/x/oauth2)
-Requires:       go(google.golang.org/appengine)
-Requires:       go(google.golang.org/protobuf)
 
 %description
 This package provides the generated Go clients and shared types for Datadog
 API v1 and v2 endpoints.
+
+%prep -a
+# Separate Go modules with their own versions; they are not packaged here.
+rm -rf tests
 
 %files
 %doc README.md

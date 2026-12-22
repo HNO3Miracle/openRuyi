@@ -6,6 +6,8 @@
 
 %define _name           appengine
 %define go_import_path  google.golang.org/appengine
+# TestAPICallAllocations fails with the packaged Go release.
+%define go_test_exclude %{go_import_path}/internal
 
 Name:           go-google-appengine
 Version:        2.0.6

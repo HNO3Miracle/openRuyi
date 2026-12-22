@@ -24,11 +24,12 @@ BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go(github.com/stretchr/testify)
 
-Provides:       go(github.com/jcmturner/dnsutils/v2) = %{version}
-Provides:       go(%{go_import_path}) = %{version}
-
 %description
 Dnsutils provides DNS discovery helpers used by Go Kerberos clients.
+
+%prep -a
+# The v1 code has no go.mod and is not the released module.
+rm -f *.go
 
 %files
 %license LICENSE
