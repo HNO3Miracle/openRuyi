@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name rust-embed-utils
-%global full_version 8.8.0
+%global full_version 8.11.0
 %global pkgname rust-embed-utils-8
 
 Name:           rust-rust-embed-utils-8
-Version:        8.8.0
+Version:        8.11.0
 Release:        %autorelease
 Summary:        Rust crate "rust-embed-utils"
 License:        MIT
 URL:            https://pyrossh.dev/repos/rust-embed
-#!RemoteAsset:  sha256:21fcbee55c2458836bcdbfffb6ec9ba74bbc23ca7aa6816015a3dd2c4d8fc185
+#!RemoteAsset:  sha256:5bcdef0be6fe7f6fa333b1073c949729274b05f123a0ad7efcb8efd878e5c3b1
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -22,6 +22,7 @@ BuildRequires:  rust-rpm-macros
 
 Requires:       crate(sha2-0.10/default) >= 0.10.5
 Requires:       crate(walkdir-2/default) >= 2.3.1
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/debug-embed) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
