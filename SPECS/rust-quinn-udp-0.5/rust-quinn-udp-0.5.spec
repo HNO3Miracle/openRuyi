@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name quinn-udp
-%global full_version 0.5.14
+%global full_version 0.5.16
 %global pkgname quinn-udp-0.5
 
 Name:           rust-quinn-udp-0.5
-Version:        0.5.14
+Version:        0.5.16
 Release:        %autorelease
 Summary:        Rust crate "quinn-udp"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/quinn-rs/quinn
-#!RemoteAsset:  sha256:addec6a0dcad8a8d96a771f815f0eaf55f9d1805756410b39f5fa81332574cbd
+#!RemoteAsset:  sha256:af66907df18639dcf4db56ca65490cabc4b27a97dbadd96f2926cca73298f016
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -28,6 +28,7 @@ Requires:       crate(windows-sys-0.52/default) >= 0.52.0
 Requires:       crate(windows-sys-0.52/win32-foundation) >= 0.52.0
 Requires:       crate(windows-sys-0.52/win32-networking-winsock) >= 0.52.0
 Requires:       crate(windows-sys-0.52/win32-system-io) >= 0.52.0
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/fast-apple-datapath) = %{version}
 
