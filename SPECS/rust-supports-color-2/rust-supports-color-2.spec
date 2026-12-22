@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name supports-color
-%global full_version 2.0.0
+%global full_version 2.1.0
 %global pkgname supports-color-2
 
 Name:           rust-supports-color-2
-Version:        2.0.0
+Version:        2.1.0
 Release:        %autorelease
 Summary:        Rust crate "supports-color"
 License:        Apache-2.0
 URL:            https://github.com/zkat/supports-color
-#!RemoteAsset:  sha256:4950e7174bffabe99455511c39707310e7e9b440364a2fcb1cc21521be57b354
+#!RemoteAsset:  sha256:d6398cde53adc3c4557306a96ce67b302968513830a77a95b2b17305d9719a89
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -22,6 +22,7 @@ BuildRequires:  rust-rpm-macros
 
 Requires:       crate(is-ci-1/default) >= 1.1.1
 Requires:       crate(is-terminal-0.4/default) >= 0.4.0
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 

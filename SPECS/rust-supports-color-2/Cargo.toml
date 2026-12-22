@@ -12,7 +12,7 @@
 [package]
 edition = "2018"
 name = "supports-color"
-version = "2.0.0"
+version = "2.1.0"
 authors = ["Kat Marchán <kzm@zkat.tech>"]
 description = "Detects whether a terminal supports color, and gives details about that support."
 documentation = "https://docs.rs/supports-color"
