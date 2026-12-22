@@ -4,27 +4,28 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name cookie
-%global full_version 0.18.1
+%global full_version 0.18.3
 %global pkgname cookie-0.18
 
 Name:           rust-cookie-0.18
-Version:        0.18.1
+Version:        0.18.3
 Release:        %autorelease
 Summary:        Rust crate "cookie"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/SergioBenitez/cookie-rs
-#!RemoteAsset:  sha256:4ddef33a339a91ea89fb53151bd0a4689cfce27055c291dfa69945475d22c747
+#!RemoteAsset:  sha256:d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
 
 BuildRequires:  rust-rpm-macros
 
-Requires:       crate(time-0.3/formatting) >= 0.3.0
-Requires:       crate(time-0.3/macros) >= 0.3.0
-Requires:       crate(time-0.3/parsing) >= 0.3.0
-Requires:       crate(time-0.3/std) >= 0.3.0
+Requires:       crate(time-0.3/formatting) >= 0.3.9
+Requires:       crate(time-0.3/macros) >= 0.3.9
+Requires:       crate(time-0.3/parsing) >= 0.3.9
+Requires:       crate(time-0.3/std) >= 0.3.9
 Requires:       crate(version-check-0.9) >= 0.9.4
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 
