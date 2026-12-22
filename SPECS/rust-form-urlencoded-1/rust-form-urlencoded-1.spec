@@ -4,23 +4,24 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name form_urlencoded
-%global full_version 1.2.2
+%global full_version 1.2.3
 %global pkgname form-urlencoded-1
 
 Name:           rust-form-urlencoded-1
-Version:        1.2.2
+Version:        1.2.3
 Release:        %autorelease
 Summary:        Rust crate "form_urlencoded"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/servo/rust-url
-#!RemoteAsset:  sha256:cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf
+#!RemoteAsset:  sha256:afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
 
 BuildRequires:  rust-rpm-macros
 
-Requires:       crate(percent-encoding-2) >= 2.3.0
+Requires:       crate(percent-encoding-2) >= 2.3.2
+
 Provides:       crate(%{pkgname}) = %{version}
 
 %description
@@ -29,7 +30,7 @@ Source code for takopackized Rust crate "form_urlencoded"
 %package     -n %{name}+alloc
 Summary:        Parser and serializer for the application/x-www-form-urlencoded syntax, as used by HTML forms - feature "alloc"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(percent-encoding-2/alloc) >= 2.3.0
+Requires:       crate(percent-encoding-2/alloc) >= 2.3.2
 Provides:       crate(%{pkgname}/alloc) = %{version}
 
 %description -n %{name}+alloc
@@ -39,7 +40,7 @@ This metapackage enables feature "alloc" for the Rust form_urlencoded crate, by 
 Summary:        Parser and serializer for the application/x-www-form-urlencoded syntax, as used by HTML forms - feature "std" and 1 more
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/alloc) = %{version}
-Requires:       crate(percent-encoding-2/std) >= 2.3.0
+Requires:       crate(percent-encoding-2/std) >= 2.3.2
 Provides:       crate(%{pkgname}/default) = %{version}
 Provides:       crate(%{pkgname}/std) = %{version}
 
