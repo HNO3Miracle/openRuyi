@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name clipboard-win
-%global full_version 5.4.1
+%global full_version 5.4.3
 %global pkgname clipboard-win-5
 
 Name:           rust-clipboard-win-5
-Version:        5.4.1
+Version:        5.4.3
 Release:        %autorelease
 Summary:        Rust crate "clipboard-win"
 License:        BSL-1.0
 URL:            https://github.com/DoumanAsh/clipboard-win
-#!RemoteAsset:  sha256:bde03770d3df201d4fb868f2c9c59e66a3e4e2bd06692a0fe701e7103c7e84d4
+#!RemoteAsset:  sha256:052af7878466feccda12ba7a6a67d019d712f296809559b47c12c8cc196d3a9a
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -21,6 +21,7 @@ BuildSystem:    rustcrates
 BuildRequires:  rust-rpm-macros
 
 Requires:       crate(error-code-3/default) >= 3.0.0
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 
