@@ -1,0 +1,30 @@
+From 25ee895c1686a41f858809c745073392f968ade1 Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Tue, 22 Dec 2026 18:04:10 +0800
+Subject: [PATCH] Cargo.toml: drop the macOS-only objc2-app-kit dependency
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+
+diff --git a/Cargo.toml b/Cargo.toml
+index 5b5ffc5..9b1ba32 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -133,15 +133,6 @@ features = ["native-activity"]
+ [target.'cfg(target_os = "macos")'.dependencies.objc2]
+ version = "0.6"
+ 
+-[target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit]
+-version = "0.3"
+-features = [
+-    "std",
+-    "NSWorkspace",
+-    "NSRunningApplication",
+-]
+-default-features = false
+-
+ [target.'cfg(target_os = "macos")'.dependencies.objc2-foundation]
+ version = "0.3"
+ features = [
+-- 
+2.53.0
+
