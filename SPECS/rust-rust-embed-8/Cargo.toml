@@ -13,7 +13,7 @@
 edition = "2018"
 rust-version = "1.70.0"
 name = "rust-embed"
-version = "8.8.0"
+version = "8.11.0"
 authors = ["pyrossh"]
 build = false
 autolib = false
@@ -210,10 +210,10 @@ optional = true
 default-features = false
 
 [dependencies.rust-embed-impl]
-version = "8.8.0"
+version = "8.9.0"
 
 [dependencies.rust-embed-utils]
-version = "8.8.0"
+version = "8.9.0"
 
 [dependencies.salvo]
 version = "0.16"

@@ -4,25 +4,26 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name rust-embed
-%global full_version 8.8.0
+%global full_version 8.11.0
 %global pkgname rust-embed-8
 
 Name:           rust-rust-embed-8
-Version:        8.8.0
+Version:        8.11.0
 Release:        %autorelease
 Summary:        Rust crate "rust-embed"
 License:        MIT
 URL:            https://pyrossh.dev/repos/rust-embed
-#!RemoteAsset:  sha256:fb44e1917075637ee8c7bcb865cf8830e3a92b5b1189e44e3a0ab5a0d5be314b
+#!RemoteAsset:  sha256:04113cb9355a377d83f06ef1f0a45b8ab8cd7d8b1288160717d66df5c7988d27
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
 
 BuildRequires:  rust-rpm-macros
 
-Requires:       crate(rust-embed-impl-8/default) >= 8.8.0
-Requires:       crate(rust-embed-utils-8/default) >= 8.8.0
+Requires:       crate(rust-embed-impl-8/default) >= 8.9.0
+Requires:       crate(rust-embed-utils-8/default) >= 8.9.0
 Requires:       crate(walkdir-2/default) >= 2.3.2
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 
@@ -73,7 +74,7 @@ This metapackage enables feature "axum-ex" for the Rust rust-embed crate, by pul
 Summary:        Rust Custom Derive Macro which loads files into the rust binary at compile time during release and loads the file from the fs during dev - feature "compression"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/include-flate) = %{version}
-Requires:       crate(rust-embed-impl-8/compression) >= 8.8.0
+Requires:       crate(rust-embed-impl-8/compression) >= 8.9.0
 Provides:       crate(%{pkgname}/compression) = %{version}
 
 %description -n %{name}+compression
@@ -82,8 +83,8 @@ This metapackage enables feature "compression" for the Rust rust-embed crate, by
 %package     -n %{name}+debug-embed
 Summary:        Rust Custom Derive Macro which loads files into the rust binary at compile time during release and loads the file from the fs during dev - feature "debug-embed"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(rust-embed-impl-8/debug-embed) >= 8.8.0
-Requires:       crate(rust-embed-utils-8/debug-embed) >= 8.8.0
+Requires:       crate(rust-embed-impl-8/debug-embed) >= 8.9.0
+Requires:       crate(rust-embed-utils-8/debug-embed) >= 8.9.0
 Provides:       crate(%{pkgname}/debug-embed) = %{version}
 
 %description -n %{name}+debug-embed
@@ -92,7 +93,7 @@ This metapackage enables feature "debug-embed" for the Rust rust-embed crate, by
 %package     -n %{name}+deterministic-timestamps
 Summary:        Rust Custom Derive Macro which loads files into the rust binary at compile time during release and loads the file from the fs during dev - feature "deterministic-timestamps"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(rust-embed-impl-8/deterministic-timestamps) >= 8.8.0
+Requires:       crate(rust-embed-impl-8/deterministic-timestamps) >= 8.9.0
 Provides:       crate(%{pkgname}/deterministic-timestamps) = %{version}
 
 %description -n %{name}+deterministic-timestamps
@@ -110,8 +111,8 @@ This metapackage enables feature "hex" for the Rust rust-embed crate, by pulling
 %package     -n %{name}+include-exclude
 Summary:        Rust Custom Derive Macro which loads files into the rust binary at compile time during release and loads the file from the fs during dev - feature "include-exclude"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(rust-embed-impl-8/include-exclude) >= 8.8.0
-Requires:       crate(rust-embed-utils-8/include-exclude) >= 8.8.0
+Requires:       crate(rust-embed-impl-8/include-exclude) >= 8.9.0
+Requires:       crate(rust-embed-utils-8/include-exclude) >= 8.9.0
 Provides:       crate(%{pkgname}/include-exclude) = %{version}
 
 %description -n %{name}+include-exclude
@@ -129,7 +130,7 @@ This metapackage enables feature "include-flate" for the Rust rust-embed crate, 
 %package     -n %{name}+interpolate-folder-path
 Summary:        Rust Custom Derive Macro which loads files into the rust binary at compile time during release and loads the file from the fs during dev - feature "interpolate-folder-path"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(rust-embed-impl-8/interpolate-folder-path) >= 8.8.0
+Requires:       crate(rust-embed-impl-8/interpolate-folder-path) >= 8.9.0
 Provides:       crate(%{pkgname}/interpolate-folder-path) = %{version}
 
 %description -n %{name}+interpolate-folder-path
@@ -139,8 +140,8 @@ This metapackage enables feature "interpolate-folder-path" for the Rust rust-emb
 Summary:        Rust Custom Derive Macro which loads files into the rust binary at compile time during release and loads the file from the fs during dev - feature "mime_guess"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(mime-guess-2/default) >= 2.0.5
-Requires:       crate(rust-embed-impl-8/mime-guess) >= 8.8.0
-Requires:       crate(rust-embed-utils-8/mime-guess) >= 8.8.0
+Requires:       crate(rust-embed-impl-8/mime-guess) >= 8.9.0
+Requires:       crate(rust-embed-utils-8/mime-guess) >= 8.9.0
 Provides:       crate(%{pkgname}/mime-guess) = %{version}
 
 %description -n %{name}+mime-guess
