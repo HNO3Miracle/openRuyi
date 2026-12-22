@@ -1,0 +1,23 @@
+From 80e5cd0b57a111eab8abd98dc2d2c09c3d52a542 Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Tue, 22 Dec 2026 18:04:11 +0800
+Subject: [PATCH] Cargo.toml: require the stable hybrid-array 0.2
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+
+diff --git a/Cargo.toml b/Cargo.toml
+index d0d25a8..35b668e 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -68,7 +68,7 @@ path = "benches/mlkem.rs"
+ harness = false
+ 
+ [dependencies.hybrid-array]
+-version = "0.2.0-rc.9"
++version = "0.2.3"
+ features = ["extra-sizes"]
+ 
+ [dependencies.kem]
+-- 
+2.53.0
+
