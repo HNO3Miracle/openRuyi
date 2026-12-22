@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name tonic-prost-build
-%global full_version 0.14.2
+%global full_version 0.14.3
 %global pkgname tonic-prost-build-0.14
 
 Name:           rust-tonic-prost-build-0.14
-Version:        0.14.2
+Version:        0.14.3
 Release:        %autorelease
 Summary:        Rust crate "tonic-prost-build"
 License:        MIT
 URL:            https://github.com/hyperium/tonic
-#!RemoteAsset:  sha256:b4a16cba4043dc3ff43fcb3f96b4c5c154c64cbd18ca8dce2ab2c6a451d058a2
+#!RemoteAsset:  sha256:a4556786613791cfef4ed134aa670b61a85cfcacf71543ef33e8d801abae988f
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -28,6 +28,7 @@ Requires:       crate(quote-1/default) >= 1.0.0
 Requires:       crate(syn-2/default) >= 2.0.0
 Requires:       crate(tempfile-3/default) >= 3.0.0
 Requires:       crate(tonic-build-0.14) >= 0.14.0
+
 Provides:       crate(%{pkgname}) = %{version}
 
 %description
