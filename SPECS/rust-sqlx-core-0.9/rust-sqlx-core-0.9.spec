@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name sqlx-core
-%global full_version 0.9.0
+%global full_version 0.9.1
 %global pkgname sqlx-core-0.9
 
 Name:           rust-sqlx-core-0.9
-Version:        0.9.0
+Version:        0.9.1
 Release:        %autorelease
 Summary:        Rust crate "sqlx-core"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/launchbadge/sqlx
-#!RemoteAsset:  sha256:05b44e85bf579a8eeb4ceaa77a3a523baf2bf0e9bac7e40f405d537b5d2d5ccb
+#!RemoteAsset:  sha256:c08f9787cc5aff062567dea2205f8ae37a617b04342633ab4f74944858ea6072
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -123,6 +123,20 @@ Provides:       crate(%{pkgname}/tls-rustls-aws-lc-rs) = %{version}
 %description -n %{name}+tls-rustls-aws-lc-rs
 Not intended to be used directly.
 This metapackage enables feature "_tls-rustls-aws-lc-rs" for the Rust sqlx-core crate, by pulling in any additional dependencies needed by that feature.
+
+%package     -n %{name}+tls-rustls-aws-lc-rs-native-roots
+Summary:        Core of SQLx, the rust SQL toolkit - feature "_tls-rustls-aws-lc-rs-native-roots"
+Requires:       crate(%{pkgname}) = %{version}
+Requires:       crate(%{pkgname}/rustls-native-certs) = %{version}
+Requires:       crate(%{pkgname}/tls-rustls) = %{version}
+Requires:       crate(rustls-0.23/aws-lc-rs) >= 0.23.24
+Requires:       crate(rustls-0.23/std) >= 0.23.24
+Requires:       crate(rustls-0.23/tls12) >= 0.23.24
+Provides:       crate(%{pkgname}/tls-rustls-aws-lc-rs-native-roots) = %{version}
+
+%description -n %{name}+tls-rustls-aws-lc-rs-native-roots
+Not intended to be used directly.
+This metapackage enables feature "_tls-rustls-aws-lc-rs-native-roots" for the Rust sqlx-core crate, by pulling in any additional dependencies needed by that feature.
 
 %package     -n %{name}+tls-rustls-ring-native-roots
 Summary:        Core of SQLx, the rust SQL toolkit - feature "_tls-rustls-ring-native-roots"
@@ -392,7 +406,7 @@ This metapackage enables feature "serde_json" for the Rust sqlx-core crate, by p
 %package     -n %{name}+sha2
 Summary:        Core of SQLx, the rust SQL toolkit - feature "sha2"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sha2-0.10) >= 0.10.0
+Requires:       crate(sha2-0.11) >= 0.11.0
 Provides:       crate(%{pkgname}/sha2) = %{version}
 
 %description -n %{name}+sha2
@@ -426,10 +440,10 @@ Additionally, this package also provides the "_unstable-doc" feature.
 %package     -n %{name}+time
 Summary:        Core of SQLx, the rust SQL toolkit - feature "time"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(time-0.3/default) >= 0.3.47
-Requires:       crate(time-0.3/formatting) >= 0.3.47
-Requires:       crate(time-0.3/macros) >= 0.3.47
-Requires:       crate(time-0.3/parsing) >= 0.3.47
+Requires:       crate(time-0.3/default) >= 0.3.48
+Requires:       crate(time-0.3/formatting) >= 0.3.48
+Requires:       crate(time-0.3/macros) >= 0.3.48
+Requires:       crate(time-0.3/parsing) >= 0.3.48
 Provides:       crate(%{pkgname}/time) = %{version}
 
 %description -n %{name}+time
