@@ -18,6 +18,10 @@ Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/do
 BuildArch:      noarch
 BuildSystem:    rustcrates
 
+# Every target must use the same dbus-secret-service, because the generated
+# dependencies are not limited to Linux and the release candidates are not packaged.
+Patch2000:      2000-Cargo.toml-require-the-stable-dbus-secret-service-4.patch
+
 BuildRequires:  rust-rpm-macros
 
 Requires:       crate(log-0.4/default) >= 0.4.22
@@ -60,8 +64,6 @@ This metapackage enables feature "async-secret-service" for the Rust keyring cra
 %package     -n %{name}+crypto-openssl
 Summary:        Cross-platform library for managing passwords/credentials - feature "crypto-openssl"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(dbus-secret-service-4.0.0-rc.1/crypto-openssl) >= 4.0.0-rc.1
-Requires:       crate(dbus-secret-service-4.0.0-rc.2/crypto-openssl) >= 4.0.0-rc.2
 Requires:       crate(dbus-secret-service-4/crypto-openssl) >= 4.0.1
 Requires:       crate(secret-service-4/crypto-openssl) >= 4.0.0
 Provides:       crate(%{pkgname}/crypto-openssl) = %{version}
@@ -72,8 +74,6 @@ This metapackage enables feature "crypto-openssl" for the Rust keyring crate, by
 %package     -n %{name}+crypto-rust
 Summary:        Cross-platform library for managing passwords/credentials - feature "crypto-rust"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(dbus-secret-service-4.0.0-rc.1/crypto-rust) >= 4.0.0-rc.1
-Requires:       crate(dbus-secret-service-4.0.0-rc.2/crypto-rust) >= 4.0.0-rc.2
 Requires:       crate(dbus-secret-service-4/crypto-rust) >= 4.0.1
 Requires:       crate(secret-service-4/crypto-rust) >= 4.0.0
 Provides:       crate(%{pkgname}/crypto-rust) = %{version}
@@ -123,8 +123,6 @@ This metapackage enables feature "openssl" for the Rust keyring crate, by pullin
 %package     -n %{name}+sync-secret-service
 Summary:        Cross-platform library for managing passwords/credentials - feature "sync-secret-service"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(dbus-secret-service-4.0.0-rc.1/default) >= 4.0.0-rc.1
-Requires:       crate(dbus-secret-service-4.0.0-rc.2/default) >= 4.0.0-rc.2
 Requires:       crate(dbus-secret-service-4/default) >= 4.0.1
 Provides:       crate(%{pkgname}/sync-secret-service) = %{version}
 
@@ -143,8 +141,6 @@ This metapackage enables feature "tokio" for the Rust keyring crate, by pulling 
 %package     -n %{name}+vendored
 Summary:        Cross-platform library for managing passwords/credentials - feature "vendored"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(dbus-secret-service-4.0.0-rc.1/vendored) >= 4.0.0-rc.1
-Requires:       crate(dbus-secret-service-4.0.0-rc.2/vendored) >= 4.0.0-rc.2
 Requires:       crate(dbus-secret-service-4/vendored) >= 4.0.1
 Requires:       crate(openssl-0.10/vendored) >= 0.10.66
 Provides:       crate(%{pkgname}/vendored) = %{version}
