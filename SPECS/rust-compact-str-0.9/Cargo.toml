@@ -12,7 +12,7 @@
 [package]
 edition = "2021"
 name = "compact_str"
-version = "0.9.0"
+version = "0.9.1"
 authors = ["Parker Timmerman <parker@parkertimmerman.com>"]
 build = false
 autolib = false
@@ -45,6 +45,37 @@ rustdoc-args = [
     "--cfg",
     "docsrs",
 ]
+
+[features]
+arbitrary = ["dep:arbitrary"]
+borsh = ["dep:borsh"]
+bytes = ["dep:bytes"]
+default = ["std"]
+diesel = ["dep:diesel"]
+markup = ["dep:markup"]
+proptest = ["dep:proptest"]
+quickcheck = ["dep:quickcheck"]
+rkyv = ["dep:rkyv"]
+serde = ["dep:serde"]
+smallvec = ["dep:smallvec"]
+sqlx = [
+    "dep:sqlx",
+    "std",
+]
+sqlx-mysql = [
+    "sqlx",
+    "sqlx/mysql",
+]
+sqlx-postgres = [
+    "sqlx",
+    "sqlx/postgres",
+]
+sqlx-sqlite = [
+    "sqlx",
+    "sqlx/sqlite",
+]
+std = []
+zeroize = ["dep:zeroize"]
 
 [lib]
 name = "compact_str"
@@ -152,7 +183,12 @@ version = "1"
 version = "1"
 
 [dev-dependencies.rkyv]
-version = "0.8.8"
+version = "0.8"
+features = [
+    "alloc",
+    "bytecheck",
+]
+default-features = false
 
 [dev-dependencies.serde]
 version = "1"
@@ -166,34 +202,3 @@ version = "3"
 
 [dev-dependencies.test-strategy]
 version = "0.3"
-
-[features]
-arbitrary = ["dep:arbitrary"]
-borsh = ["dep:borsh"]
-bytes = ["dep:bytes"]
-default = ["std"]
-diesel = ["dep:diesel"]
-markup = ["dep:markup"]
-proptest = ["dep:proptest"]
-quickcheck = ["dep:quickcheck"]
-rkyv = ["dep:rkyv"]
-serde = ["dep:serde"]
-smallvec = ["dep:smallvec"]
-sqlx = [
-    "dep:sqlx",
-    "std",
-]
-sqlx-mysql = [
-    "sqlx",
-    "sqlx/mysql",
-]
-sqlx-postgres = [
-    "sqlx",
-    "sqlx/postgres",
-]
-sqlx-sqlite = [
-    "sqlx",
-    "sqlx/sqlite",
-]
-std = []
-zeroize = ["dep:zeroize"]

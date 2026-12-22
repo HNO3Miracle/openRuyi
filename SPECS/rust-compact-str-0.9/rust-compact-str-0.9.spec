@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name compact_str
-%global full_version 0.9.0
+%global full_version 0.9.1
 %global pkgname compact-str-0.9
 
 Name:           rust-compact-str-0.9
-Version:        0.9.0
+Version:        0.9.1
 Release:        %autorelease
 Summary:        Rust crate "compact_str"
 License:        MIT
 URL:            https://github.com/ParkMyCar/compact_str
-#!RemoteAsset:  sha256:3fdb1325a1cece981e8a296ab8f0f9b63ae357bd0784a9faaf548cc7b480707a
+#!RemoteAsset:  sha256:9dfdd1c2274d9aa354115b09dc9a901d6c5576818cdf70d14cae2bdb47df00ab
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -26,6 +26,7 @@ Requires:       crate(itoa-1/default) >= 1.0.0
 Requires:       crate(rustversion-1/default) >= 1.0.0
 Requires:       crate(ryu-1/default) >= 1.0.0
 Requires:       crate(static-assertions-1/default) >= 1.0.0
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 Provides:       crate(%{pkgname}/std) = %{version}
