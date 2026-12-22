@@ -1,0 +1,55 @@
+From 421ee1eb08c46ffb582d5a8d3637d9a08d43343e Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Tue, 22 Dec 2026 18:26:10 +0800
+Subject: [PATCH 2/3] build: Support an installed temporal_capi library
+
+The v8 crate on crates.io does not include the vendored Rust crates in
+third_party/rust/chromium_crates_io, so GN cannot build temporal_capi.
+V8 needs only its C++ headers, and the executables that run during the
+build need the library. Cargo builds the temporal_capi crate that the
+final program uses.
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+---
+ third_party/rust/temporal_capi/BUILD.gn | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/third_party/rust/temporal_capi/BUILD.gn b/third_party/rust/temporal_capi/BUILD.gn
+index 22ef2128..11166a26 100644
+--- a/third_party/rust/temporal_capi/BUILD.gn
++++ b/third_party/rust/temporal_capi/BUILD.gn
+@@ -2,6 +2,13 @@
+ # Use of this source code is governed by a BSD-style license that can be
+ # found in the LICENSE file.
+ 
++declare_args() {
++  # The include directory of an installed temporal_capi library. If it is set,
++  # V8 uses these headers, and executables such as mksnapshot link with the
++  # installed library. The vendored Rust crate is not built.
++  system_temporal_capi_include_dir = ""
++}
++
+ # v8 depends on temporal_capi, which may occasionally update in ways that
+ # change its API. Since temporal_capi lives in the chromium repo, v8 cannot
+ # be atomically upgraded alongside temporal_capi changes. Instead, we have some
+@@ -31,8 +38,15 @@ group("temporal_capi") {
+     ":temporal_capi_include_dirs",
+     ":temporal_capi_versioning_defines",
+   ]
+-  public_deps = [ "//third_party/rust/temporal_capi/v0_2:lib" ]
++  if (system_temporal_capi_include_dir == "") {
++    public_deps = [ "//third_party/rust/temporal_capi/v0_2:lib" ]
++  }
+ }
+ config("temporal_capi_include_dirs") {
+-  include_dirs = [ "//third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_2/bindings/cpp" ]
++  if (system_temporal_capi_include_dir == "") {
++    include_dirs = [ "//third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_2/bindings/cpp" ]
++  } else {
++    include_dirs = [ system_temporal_capi_include_dir ]
++    libs = [ "temporal_capi" ]
++  }
+ }
+-- 
+2.53.0
+

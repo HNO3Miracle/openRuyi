@@ -1,0 +1,38 @@
+From f586725a471a48ee23a6b9104d4b1c3f3b69d800 Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Tue, 22 Dec 2026 18:19:36 +0800
+Subject: [PATCH 3/3] build: Find compiler-rt in the openRuyi directory layout
+
+The clang package of openRuyi uses the openruyi vendor in its target
+triple, so the runtime libraries are in another directory.
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+---
+ build/config/clang/BUILD.gn | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/build/config/clang/BUILD.gn b/build/config/clang/BUILD.gn
+index c38670a2..b1c3b5f5 100644
+--- a/build/config/clang/BUILD.gn
++++ b/build/config/clang/BUILD.gn
+@@ -189,7 +189,7 @@ template("clang_lib") {
+         _dir = "darwin"
+       } else if (is_linux || is_chromeos) {
+         if (current_cpu == "x64") {
+-          _dir = "x86_64-unknown-linux-gnu"
++          _dir = "x86_64-openruyi-linux"
+         } else if (current_cpu == "x86") {
+           _dir = "i386-unknown-linux-gnu"
+         } else if (current_cpu == "arm") {
+@@ -199,7 +199,7 @@ template("clang_lib") {
+         } else if (current_cpu == "loong64") {
+           _dir = "loongarch64-unknown-linux-gnu"
+         } else if (current_cpu == "riscv64") {
+-          _dir = "riscv64-unknown-linux-gnu"
++          _dir = "riscv64-openruyi-linux"
+         } else if (current_cpu == "ppc64") {
+           _dir = "ppc64le-unknown-linux-gnu"
+         } else if (current_cpu == "s390x") {
+-- 
+2.53.0
+

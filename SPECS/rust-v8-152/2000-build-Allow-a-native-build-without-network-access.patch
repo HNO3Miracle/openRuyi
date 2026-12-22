@@ -1,0 +1,59 @@
+From 1047ba0a5370c34b13aef3cd688b3b67e5184dc2 Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Tue, 22 Dec 2026 18:26:10 +0800
+Subject: [PATCH 1/3] build: Allow a native build without network access
+
+The Rust toolchain of Chromium was always downloaded, even if GN builds
+no Rust code. A riscv64 build always downloaded Debian sysroots, even on
+a riscv64 host. Skip both downloads when they are not needed.
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+---
+ build.rs | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/build.rs b/build.rs
+index bae40abd..060f489a 100644
+--- a/build.rs
++++ b/build.rs
+@@ -387,7 +387,10 @@ fn build_v8(is_asan: bool) {
+     download_ninja_gn_binaries();
+   }
+ 
+-  download_rust_toolchain();
++  // GN needs no Rust toolchain if it builds no Rust code.
++  if !gn_arg_is_set("enable_rust=false") {
++    download_rust_toolchain();
++  }
+ 
+   // `#[cfg(...)]` attributes don't work as expected from build.rs -- they refer to the configuration
+   // of the host system which the build.rs script will be running on. In short, `cfg!(target_<os/arch>)`
+@@ -520,7 +523,8 @@ fn build_v8(is_asan: bool) {
+     gn_args.push(r#"target_cpu="riscv64""#.to_string());
+     // Cross compiling needs to set v8_target_cpu
+     gn_args.push(r#"v8_target_cpu="riscv64""#.to_string());
+-    if target_os == "linux" {
++    // A native build uses the headers and libraries of the host.
++    if target_os == "linux" && env::var("TARGET") != env::var("HOST") {
+       gn_args.push("use_sysroot=true".to_string());
+       maybe_install_sysroot("riscv64");
+       maybe_install_sysroot("amd64");
+@@ -749,6 +753,15 @@ fn download_ninja_gn_binaries() {
+   }
+ }
+ 
++/// Whether the caller passes the GN argument `arg` in `GN_ARGS` or
++/// `EXTRA_GN_ARGS`.
++fn gn_arg_is_set(arg: &str) -> bool {
++  ["GN_ARGS", "EXTRA_GN_ARGS"].iter().any(|var| {
++    env::var(var)
++      .is_ok_and(|args| args.split_whitespace().any(|item| item == arg))
++  })
++}
++
+ fn download_rust_toolchain() {
+   assert!(
+     Command::new(python())
+-- 
+2.53.0
+

@@ -1,0 +1,71 @@
+From f5c654ef9c90398a5f3ee6ba5c3965327b663577 Mon Sep 17 00:00:00 2001
+From: Sean Huang <zehao.sean.huang@gmail.com>
+Date: Tue, 8 Dec 2026 03:51:29 -0600
+Subject: [PATCH] fix member alignment in cppgc (#2092)
+
+---
+ src/binding.hpp |  2 ++
+ src/cppgc.rs    | 29 ++++++++++++++++++++++++++++-
+ 2 files changed, 30 insertions(+), 1 deletion(-)
+
+diff --git a/src/binding.hpp b/src/binding.hpp
+index 581c29a..068b45a 100644
+--- a/src/binding.hpp
++++ b/src/binding.hpp
+@@ -14,7 +14,9 @@
+ static size_t v8__ScriptOrigin_SIZE = sizeof(v8::ScriptOrigin);
+ 
+ static size_t cppgc__Member_SIZE = sizeof(cppgc::Member<RustObj>);
++static size_t cppgc__Member_ALIGN = alignof(cppgc::Member<RustObj>);
+ static size_t cppgc__WeakMember_SIZE = sizeof(cppgc::WeakMember<RustObj>);
++static size_t cppgc__WeakMember_ALIGN = alignof(cppgc::WeakMember<RustObj>);
+ 
+ static size_t v8__TracedReference_SIZE = sizeof(v8::TracedReference<v8::Data>);
+ 
+diff --git a/src/cppgc.rs b/src/cppgc.rs
+index 671073d..a0b6094 100644
+--- a/src/cppgc.rs
++++ b/src/cppgc.rs
+@@ -444,11 +444,38 @@ impl<T: GarbageCollected> GetRustObj<T> for *mut RustObj {
+   }
+ }
+ 
++// C++ stores a compressed uint32_t or an uncompressed pointer. The binding
++// size selects the alignment; MaybeUninit keeps the slot opaque to Rust.
++trait MemberStorage {
++  type Aligned;
++}
++
++impl MemberStorage for [u8; 4] {
++  type Aligned = std::mem::MaybeUninit<u32>;
++}
++
++impl MemberStorage for [u8; 8] {
++  type Aligned = std::mem::MaybeUninit<u64>;
++}
++
+ macro_rules! member {
+   ($( # $attr:tt )* $name:ident) => {
+     paste::paste! {
+       #[repr(transparent)]
+-      struct [< $name Inner >]([u8; crate::binding:: [< cppgc__ $name _SIZE >]]);
++      struct [< $name Inner >](
++        <[u8; crate::binding:: [<cppgc__ $name _SIZE>]] as MemberStorage>::Aligned,
++      );
++
++      const _: () = {
++        assert!(
++          std::mem::size_of::<[< $name Inner >]>()
++            == crate::binding::[<cppgc__ $name _SIZE>]
++        );
++        assert!(
++          std::mem::align_of::<[< $name Inner >]>()
++            == crate::binding::[<cppgc__ $name _ALIGN>]
++        );
++      };
+ 
+       impl [< $name Inner >] {
+         fn new(ptr: *mut RustObj) -> Self {
+-- 
+2.53.0
+
