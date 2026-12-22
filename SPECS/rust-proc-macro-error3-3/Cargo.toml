@@ -13,13 +13,27 @@
 edition = "2021"
 rust-version = "1.61"
 name = "proc-macro-error3"
-version = "3.0.2"
+version = "3.1.1"
 authors = [
     "CreepySkeleton <creepy-skeleton@yandex.ru>",
     "GnomedDev <david2005thomas@gmail.com>",
     "gamma0987 <gamma0987@posteo.de>",
 ]
 build = false
+exclude = [
+    "/.bumpversion/",
+    "/cspell.json",
+    "/deny.toml",
+    "/.dicts/",
+    "/.editorconfig",
+    "/.github/",
+    "/.gitignore",
+    "/Justfile",
+    "/.markdownlint.json",
+    "/.prettierrc.toml",
+    "/renovate.json",
+    "/.taplo.toml",
+]
 autolib = false
 autobins = false
 autoexamples = false
@@ -38,9 +52,11 @@ repository = "https://github.com/gamma0987/proc-macro-error3"
 
 [features]
 __ui_tests = []
-default = ["syn-error"]
+default = ["syn3-error"]
 nightly = []
-syn-error = ["dep:syn"]
+syn-error = ["syn3-error"]
+syn2-error = ["dep:syn2"]
+syn3-error = ["dep:syn3"]
 
 [lib]
 name = "proc_macro_error3"
@@ -59,22 +75,30 @@ name = "runtime-errors"
 path = "tests/runtime-errors.rs"
 
 [dependencies.proc-macro-error-attr3]
-version = "=3.0.2"
+version = "=3.1.1"
 
 [dependencies.proc-macro2]
-version = "1.0.74"
+version = "1.0.91"
 
 [dependencies.quote]
 version = "1.0.35"
 
-[dependencies.syn]
+[dependencies.syn2]
 version = "2.0.46"
 optional = true
 default-features = false
+package = "syn"
 
-[dev-dependencies.syn]
-version = "2.0.46"
+[dependencies.syn3]
+version = "3"
+optional = true
+default-features = false
+package = "syn"
+
+[dev-dependencies.syn3]
+version = "3"
 features = ["full"]
+package = "syn"
 
 [dev-dependencies.trybuild]
 version = "1.0.99"
