@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name ignore
-%global full_version 0.4.25
+%global full_version 0.4.30
 %global pkgname ignore-0.4
 
 Name:           rust-ignore-0.4
-Version:        0.4.25
+Version:        0.4.30
 Release:        %autorelease
 Summary:        Rust crate "ignore"
 License:        Unlicense OR MIT
 URL:            https://github.com/BurntSushi/ripgrep/tree/master/crates/ignore
-#!RemoteAsset:  sha256:d3d782a365a015e0f5c04902246139249abf769125006fbe7649e2ee88169b4a
+#!RemoteAsset:  sha256:7b009b6744c1445efd7244084e25e498636412effb6760b55067553baa925cc7
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -34,6 +34,7 @@ Requires:       crate(regex-automata-0.4/syntax) >= 0.4.0
 Requires:       crate(same-file-1/default) >= 1.0.6
 Requires:       crate(walkdir-2/default) >= 2.4.0
 Requires:       crate(winapi-util-0.1/default) >= 0.1.2
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 Provides:       crate(%{pkgname}/simd-accel) = %{version}
