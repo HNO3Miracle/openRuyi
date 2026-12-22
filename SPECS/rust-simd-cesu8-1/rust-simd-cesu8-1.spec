@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name simd_cesu8
-%global full_version 1.1.1
+%global full_version 1.2.0
 %global pkgname simd-cesu8-1
 
 Name:           rust-simd-cesu8-1
-Version:        1.1.1
+Version:        1.2.0
 Release:        %autorelease
 Summary:        Rust crate "simd_cesu8"
 License:        Apache-2.0 OR MIT
 URL:            https://github.com/seancroach/simd_cesu8
-#!RemoteAsset:  sha256:94f90157bb87cddf702797c5dadfa0be7d266cdf49e22da2fcaa32eff75b2c33
+#!RemoteAsset:  sha256:11031e251abf8611c80f460e19dbdeb54a66db918e49c65a7065b46ac7aec520
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -22,6 +22,7 @@ BuildRequires:  rust-rpm-macros
 
 Requires:       crate(rustc-version-0.4) >= 0.4.0
 Requires:       crate(simdutf8-0.1) >= 0.1.4
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/bench) = %{version}
 Provides:       crate(%{pkgname}/nightly) = %{version}
