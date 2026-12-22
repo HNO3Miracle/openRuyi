@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name sqlx-macros-core
-%global full_version 0.9.0
+%global full_version 0.9.1
 %global pkgname sqlx-macros-core-0.9
 
 Name:           rust-sqlx-macros-core-0.9
-Version:        0.9.0
+Version:        0.9.1
 Release:        %autorelease
 Summary:        Rust crate "sqlx-macros-core"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/launchbadge/sqlx
-#!RemoteAsset:  sha256:fb8d96de5fdc85a5c4ec813432b523ec637e80ba98f046555f75f7908ddac7c3
+#!RemoteAsset:  sha256:c1ff75c9d609ac84aa8a3e0d92b5c0c54bf541a7f70db492fb40c9a4bea792c8
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -30,9 +30,9 @@ Requires:       crate(quote-1) >= 1.0.35
 Requires:       crate(serde-1/default) >= 1.0.219
 Requires:       crate(serde-1/derive) >= 1.0.219
 Requires:       crate(serde-json-1/default) >= 1.0.142
-Requires:       crate(sha2-0.10/default) >= 0.10.0
-Requires:       crate(sqlx-core-0.9/default) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
+Requires:       crate(sha2-0.11) >= 0.11.0
+Requires:       crate(sqlx-core-0.9/default) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
 Requires:       crate(syn-2/clone-impls) >= 2.0.87
 Requires:       crate(syn-2/derive) >= 2.0.87
 Requires:       crate(syn-2/full) >= 2.0.87
@@ -53,8 +53,8 @@ Source code for takopackized Rust crate "sqlx-macros-core"
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "_rt-async-global-executor"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/async-global-executor) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/rt-async-global-executor) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/rt-async-global-executor) >= 0.9.1
 Provides:       crate(%{pkgname}/rt-async-global-executor) = %{version}
 
 %description -n %{name}+rt-async-global-executor
@@ -65,8 +65,8 @@ This metapackage enables feature "_rt-async-global-executor" for the Rust sqlx-m
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "_rt-async-std"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/async-std) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/rt-async-std) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/rt-async-std) >= 0.9.1
 Provides:       crate(%{pkgname}/rt-async-std) = %{version}
 
 %description -n %{name}+rt-async-std
@@ -77,8 +77,8 @@ This metapackage enables feature "_rt-async-std" for the Rust sqlx-macros-core c
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "_rt-smol"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/smol) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/rt-smol) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/rt-smol) >= 0.9.1
 Provides:       crate(%{pkgname}/rt-smol) = %{version}
 
 %description -n %{name}+rt-smol
@@ -89,8 +89,8 @@ This metapackage enables feature "_rt-smol" for the Rust sqlx-macros-core crate,
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "_rt-tokio"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/tokio) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/rt-tokio) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/rt-tokio) >= 0.9.1
 Provides:       crate(%{pkgname}/rt-tokio) = %{version}
 
 %description -n %{name}+rt-tokio
@@ -100,8 +100,8 @@ This metapackage enables feature "_rt-tokio" for the Rust sqlx-macros-core crate
 %package     -n %{name}+tls-native-tls
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "_tls-native-tls"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/tls-native-tls) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/tls-native-tls) >= 0.9.1
 Provides:       crate(%{pkgname}/tls-native-tls) = %{version}
 
 %description -n %{name}+tls-native-tls
@@ -111,19 +111,30 @@ This metapackage enables feature "_tls-native-tls" for the Rust sqlx-macros-core
 %package     -n %{name}+tls-rustls-aws-lc-rs
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "_tls-rustls-aws-lc-rs"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/tls-rustls-aws-lc-rs) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/tls-rustls-aws-lc-rs) >= 0.9.1
 Provides:       crate(%{pkgname}/tls-rustls-aws-lc-rs) = %{version}
 
 %description -n %{name}+tls-rustls-aws-lc-rs
 Not intended to be used directly.
 This metapackage enables feature "_tls-rustls-aws-lc-rs" for the Rust sqlx-macros-core crate, by pulling in any additional dependencies needed by that feature.
 
+%package     -n %{name}+tls-rustls-aws-lc-rs-native-roots
+Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "_tls-rustls-aws-lc-rs-native-roots"
+Requires:       crate(%{pkgname}) = %{version}
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/tls-rustls-aws-lc-rs-native-roots) >= 0.9.1
+Provides:       crate(%{pkgname}/tls-rustls-aws-lc-rs-native-roots) = %{version}
+
+%description -n %{name}+tls-rustls-aws-lc-rs-native-roots
+Not intended to be used directly.
+This metapackage enables feature "_tls-rustls-aws-lc-rs-native-roots" for the Rust sqlx-macros-core crate, by pulling in any additional dependencies needed by that feature.
+
 %package     -n %{name}+tls-rustls-ring-native-roots
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "_tls-rustls-ring-native-roots"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/tls-rustls-ring-native-roots) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/tls-rustls-ring-native-roots) >= 0.9.1
 Provides:       crate(%{pkgname}/tls-rustls-ring-native-roots) = %{version}
 
 %description -n %{name}+tls-rustls-ring-native-roots
@@ -133,8 +144,8 @@ This metapackage enables feature "_tls-rustls-ring-native-roots" for the Rust sq
 %package     -n %{name}+tls-rustls-ring-webpki
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "_tls-rustls-ring-webpki"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/tls-rustls-ring-webpki) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/tls-rustls-ring-webpki) >= 0.9.1
 Provides:       crate(%{pkgname}/tls-rustls-ring-webpki) = %{version}
 
 %description -n %{name}+tls-rustls-ring-webpki
@@ -164,14 +175,14 @@ This metapackage enables feature "async-std" for the Rust sqlx-macros-core crate
 %package     -n %{name}+bigdecimal
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "bigdecimal"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/bigdecimal) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/bigdecimal) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/bigdecimal) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/bigdecimal) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/bigdecimal) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/bigdecimal) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/bigdecimal) = %{version}
 
 %description -n %{name}+bigdecimal
@@ -181,11 +192,11 @@ This metapackage enables feature "bigdecimal" for the Rust sqlx-macros-core crat
 %package     -n %{name}+bit-vec
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "bit-vec"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/bit-vec) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/bit-vec) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/bit-vec) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/bit-vec) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/bit-vec) = %{version}
 
 %description -n %{name}+bit-vec
@@ -195,17 +206,17 @@ This metapackage enables feature "bit-vec" for the Rust sqlx-macros-core crate, 
 %package     -n %{name}+chrono
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "chrono"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/chrono) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/chrono) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/chrono) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/chrono) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/chrono) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/chrono) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/chrono) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/chrono) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/chrono) = %{version}
 
 %description -n %{name}+chrono
@@ -215,11 +226,11 @@ This metapackage enables feature "chrono" for the Rust sqlx-macros-core crate, b
 %package     -n %{name}+ipnet
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "ipnet"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/ipnet) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/ipnet) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/ipnet) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/ipnet) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/ipnet) = %{version}
 
 %description -n %{name}+ipnet
@@ -229,11 +240,11 @@ This metapackage enables feature "ipnet" for the Rust sqlx-macros-core crate, by
 %package     -n %{name}+ipnetwork
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "ipnetwork"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/ipnetwork) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/ipnetwork) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/ipnetwork) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/ipnetwork) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/ipnetwork) = %{version}
 
 %description -n %{name}+ipnetwork
@@ -243,17 +254,17 @@ This metapackage enables feature "ipnetwork" for the Rust sqlx-macros-core crate
 %package     -n %{name}+json
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "json"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/json) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/json) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/json) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/json) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/json) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/json) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/json) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/json) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/json) = %{version}
 
 %description -n %{name}+json
@@ -263,11 +274,11 @@ This metapackage enables feature "json" for the Rust sqlx-macros-core crate, by 
 %package     -n %{name}+mac-address
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "mac_address"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/mac-address) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/mac-address) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/mac-address) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/mac-address) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/mac-address) = %{version}
 
 %description -n %{name}+mac-address
@@ -277,8 +288,8 @@ This metapackage enables feature "mac_address" for the Rust sqlx-macros-core cra
 %package     -n %{name}+migrate
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "migrate"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/migrate) = %{version}
 
 %description -n %{name}+migrate
@@ -289,9 +300,9 @@ This metapackage enables feature "migrate" for the Rust sqlx-macros-core crate, 
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "mysql-rsa"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/mysql) = %{version}
-Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/rsa) >= 0.9.0
+Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/rsa) >= 0.9.1
 Provides:       crate(%{pkgname}/mysql-rsa) = %{version}
 
 %description -n %{name}+mysql-rsa
@@ -301,14 +312,14 @@ This metapackage enables feature "mysql-rsa" for the Rust sqlx-macros-core crate
 %package     -n %{name}+rust-decimal
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "rust_decimal"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/rust-decimal) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/rust-decimal) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/rust-decimal) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/rust-decimal) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/rust-decimal) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/rust-decimal) >= 0.9.1
 Provides:       crate(%{pkgname}/rust-decimal) = %{version}
 
 %description -n %{name}+rust-decimal
@@ -329,9 +340,9 @@ This metapackage enables feature "smol" for the Rust sqlx-macros-core crate, by 
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "sqlite"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/sqlite) = %{version}
-Requires:       crate(sqlx-sqlite-0.9/bundled) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-sqlite-0.9/bundled) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/sqlite) = %{version}
 
 %description -n %{name}+sqlite
@@ -341,9 +352,9 @@ This metapackage enables feature "sqlite" for the Rust sqlx-macros-core crate, b
 %package     -n %{name}+sqlite-load-extension
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "sqlite-load-extension"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-sqlite-0.9/load-extension) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-sqlite-0.9/load-extension) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/sqlite-load-extension) = %{version}
 
 %description -n %{name}+sqlite-load-extension
@@ -354,9 +365,9 @@ This metapackage enables feature "sqlite-load-extension" for the Rust sqlx-macro
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "sqlite-unbundled"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/sqlite) = %{version}
-Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/unbundled) >= 0.9.0
+Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/unbundled) >= 0.9.1
 Provides:       crate(%{pkgname}/sqlite-unbundled) = %{version}
 
 %description -n %{name}+sqlite-unbundled
@@ -366,8 +377,8 @@ This metapackage enables feature "sqlite-unbundled" for the Rust sqlx-macros-cor
 %package     -n %{name}+sqlx-mysql
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "sqlx-mysql" and 1 more
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/mysql) = %{version}
 Provides:       crate(%{pkgname}/sqlx-mysql) = %{version}
 
@@ -380,9 +391,9 @@ Additionally, this package also provides the "mysql" feature.
 %package     -n %{name}+sqlx-postgres
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "sqlx-postgres" and 1 more
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-postgres-0.9/default) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-postgres-0.9/default) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/postgres) = %{version}
 Provides:       crate(%{pkgname}/sqlx-postgres) = %{version}
 
@@ -395,9 +406,9 @@ Additionally, this package also provides the "postgres" feature.
 %package     -n %{name}+sqlx-sqlite
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "sqlx-sqlite"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-sqlite-0.9/default) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-sqlite-0.9/default) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/sqlx-sqlite) = %{version}
 
 %description -n %{name}+sqlx-sqlite
@@ -407,11 +418,11 @@ This metapackage enables feature "sqlx-sqlite" for the Rust sqlx-macros-core cra
 %package     -n %{name}+sqlx-toml
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "sqlx-toml"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/sqlx-toml) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/sqlx-toml) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/sqlx-toml) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/sqlx-toml) >= 0.9.1
 Provides:       crate(%{pkgname}/sqlx-toml) = %{version}
 
 %description -n %{name}+sqlx-toml
@@ -434,17 +445,17 @@ Additionally, this package also provides the "macros" feature.
 %package     -n %{name}+time
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "time"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/time) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/time) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/time) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/time) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/time) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/time) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/time) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/time) >= 0.9.1
 Provides:       crate(%{pkgname}/time) = %{version}
 
 %description -n %{name}+time
@@ -469,17 +480,17 @@ This metapackage enables feature "tokio" for the Rust sqlx-macros-core crate, by
 %package     -n %{name}+uuid
 Summary:        Macro support core for SQLx, the Rust SQL toolkit - feature "uuid"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-core-0.9/uuid) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-mysql-0.9/uuid) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-postgres-0.9/uuid) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.0
-Requires:       crate(sqlx-sqlite-0.9/uuid) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-core-0.9/uuid) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-mysql-0.9/uuid) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-postgres-0.9/uuid) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/migrate) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/offline) >= 0.9.1
+Requires:       crate(sqlx-sqlite-0.9/uuid) >= 0.9.1
 Provides:       crate(%{pkgname}/uuid) = %{version}
 
 %description -n %{name}+uuid
