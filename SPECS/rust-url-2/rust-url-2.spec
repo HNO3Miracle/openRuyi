@@ -4,26 +4,27 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name url
-%global full_version 2.5.8
+%global full_version 2.5.9
 %global pkgname url-2
 
 Name:           rust-url-2
-Version:        2.5.8
+Version:        2.5.9
 Release:        %autorelease
 Summary:        Rust crate "url"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/servo/rust-url
-#!RemoteAsset:  sha256:ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed
+#!RemoteAsset:  sha256:f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
 
 BuildRequires:  rust-rpm-macros
 
-Requires:       crate(form-urlencoded-1/alloc) >= 1.2.2
+Requires:       crate(form-urlencoded-1/alloc) >= 1.2.3
 Requires:       crate(idna-1/alloc) >= 1.1.0
 Requires:       crate(idna-1/compiled-data) >= 1.1.0
 Requires:       crate(percent-encoding-2/alloc) >= 2.3.2
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/debugger-visualizer) = %{version}
 Provides:       crate(%{pkgname}/expose-internals) = %{version}
@@ -44,8 +45,8 @@ This metapackage enables feature "serde" for the Rust url crate, by pulling in a
 %package     -n %{name}+std
 Summary:        URL library for Rust, based on the WHATWG URL Standard - feature "std" and 1 more
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(form-urlencoded-1/alloc) >= 1.2.2
-Requires:       crate(form-urlencoded-1/std) >= 1.2.2
+Requires:       crate(form-urlencoded-1/alloc) >= 1.2.3
+Requires:       crate(form-urlencoded-1/std) >= 1.2.3
 Requires:       crate(idna-1/alloc) >= 1.1.0
 Requires:       crate(idna-1/compiled-data) >= 1.1.0
 Requires:       crate(idna-1/std) >= 1.1.0
