@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name sqlx-mysql
-%global full_version 0.9.0
+%global full_version 0.9.1
 %global pkgname sqlx-mysql-0.9
 
 Name:           rust-sqlx-mysql-0.9
-Version:        0.9.0
+Version:        0.9.1
 Release:        %autorelease
 Summary:        Rust crate "sqlx-mysql"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/launchbadge/sqlx
-#!RemoteAsset:  sha256:90b8020fe17c5f2c245bfa2505d7ef59c5604839527c740266ad2214acebea27
+#!RemoteAsset:  sha256:19eeb93b96eb10a3a59dfb436f3daf87d2fc41168ed9e9dc153ec8257dd6a761
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -35,7 +35,7 @@ Requires:       crate(log-0.4/default) >= 0.4.18
 Requires:       crate(percent-encoding-2/default) >= 2.3.0
 Requires:       crate(sha1-0.11) >= 0.11.0
 Requires:       crate(sha2-0.11) >= 0.11.0
-Requires:       crate(sqlx-core-0.9/default) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/default) >= 0.9.1
 Requires:       crate(thiserror-2/std) >= 2.0.18
 Requires:       crate(tracing-0.1/default) >= 0.1.37
 Requires:       crate(tracing-0.1/log) >= 0.1.37
@@ -50,7 +50,7 @@ Source code for takopackized Rust crate "sqlx-mysql"
 %package     -n %{name}+any
 Summary:        MySQL driver implementation for SQLx - feature "any"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/any) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/any) >= 0.9.1
 Provides:       crate(%{pkgname}/any) = %{version}
 
 %description -n %{name}+any
@@ -61,7 +61,7 @@ This metapackage enables feature "any" for the Rust sqlx-mysql crate, by pulling
 Summary:        MySQL driver implementation for SQLx - feature "bigdecimal"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(bigdecimal-0.4/default) >= 0.4.0
-Requires:       crate(sqlx-core-0.9/bigdecimal) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/bigdecimal) >= 0.9.1
 Provides:       crate(%{pkgname}/bigdecimal) = %{version}
 
 %description -n %{name}+bigdecimal
@@ -73,7 +73,7 @@ Summary:        MySQL driver implementation for SQLx - feature "chrono"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(chrono-0.4/clock) >= 0.4.34
 Requires:       crate(chrono-0.4/std) >= 0.4.34
-Requires:       crate(sqlx-core-0.9/chrono) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/chrono) >= 0.9.1
 Provides:       crate(%{pkgname}/chrono) = %{version}
 
 %description -n %{name}+chrono
@@ -84,7 +84,7 @@ This metapackage enables feature "chrono" for the Rust sqlx-mysql crate, by pull
 Summary:        MySQL driver implementation for SQLx - feature "json"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/serde) = %{version}
-Requires:       crate(sqlx-core-0.9/json) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/json) >= 0.9.1
 Provides:       crate(%{pkgname}/json) = %{version}
 
 %description -n %{name}+json
@@ -95,7 +95,7 @@ This metapackage enables feature "json" for the Rust sqlx-mysql crate, by pullin
 Summary:        MySQL driver implementation for SQLx - feature "migrate"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(crc-3/default) >= 3.0.0
-Requires:       crate(sqlx-core-0.9/migrate) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/migrate) >= 0.9.1
 Provides:       crate(%{pkgname}/migrate) = %{version}
 
 %description -n %{name}+migrate
@@ -107,7 +107,7 @@ Summary:        MySQL driver implementation for SQLx - feature "offline"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(bitflags-2/serde) >= 2.4.0
 Requires:       crate(serde-1/derive) >= 1.0.219
-Requires:       crate(sqlx-core-0.9/offline) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/offline) >= 0.9.1
 Provides:       crate(%{pkgname}/offline) = %{version}
 
 %description -n %{name}+offline
@@ -130,7 +130,7 @@ Summary:        MySQL driver implementation for SQLx - feature "rust_decimal"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(rust-decimal-1/maths) >= 1.36.0
 Requires:       crate(rust-decimal-1/std) >= 1.36.0
-Requires:       crate(sqlx-core-0.9/rust-decimal) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/rust-decimal) >= 0.9.1
 Provides:       crate(%{pkgname}/rust-decimal) = %{version}
 
 %description -n %{name}+rust-decimal
@@ -150,11 +150,11 @@ This metapackage enables feature "serde" for the Rust sqlx-mysql crate, by pulli
 %package     -n %{name}+time
 Summary:        MySQL driver implementation for SQLx - feature "time"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/time) >= 0.9.0
-Requires:       crate(time-0.3/default) >= 0.3.47
-Requires:       crate(time-0.3/formatting) >= 0.3.47
-Requires:       crate(time-0.3/macros) >= 0.3.47
-Requires:       crate(time-0.3/parsing) >= 0.3.47
+Requires:       crate(sqlx-core-0.9/time) >= 0.9.1
+Requires:       crate(time-0.3/default) >= 0.3.48
+Requires:       crate(time-0.3/formatting) >= 0.3.48
+Requires:       crate(time-0.3/macros) >= 0.3.48
+Requires:       crate(time-0.3/parsing) >= 0.3.48
 Provides:       crate(%{pkgname}/time) = %{version}
 
 %description -n %{name}+time
@@ -164,7 +164,7 @@ This metapackage enables feature "time" for the Rust sqlx-mysql crate, by pullin
 %package     -n %{name}+uuid
 Summary:        MySQL driver implementation for SQLx - feature "uuid"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(sqlx-core-0.9/uuid) >= 0.9.0
+Requires:       crate(sqlx-core-0.9/uuid) >= 0.9.1
 Requires:       crate(uuid-1/default) >= 1.12.1
 Provides:       crate(%{pkgname}/uuid) = %{version}
 
