@@ -147,6 +147,8 @@ This metapackage enables feature "bzip2" for the Rust zip crate, by pulling in a
 %package     -n %{name}+bzip2-rs
 Summary:        Support the reading and writing of zip files - feature "bzip2-rs"
 Requires:       crate(%{pkgname}) = %{version}
+# "bzip2/bzip2-sys" in Cargo.toml also enables the "bzip2" feature.
+Requires:       crate(%{pkgname}/bzip2) = %{version}
 Requires:       crate(%{pkgname}/bzip2-any) = %{version}
 Requires:       crate(bzip2-0.6) >= 0.6.0
 Requires:       crate(bzip2-0.6/bzip2-sys) >= 0.6.0
