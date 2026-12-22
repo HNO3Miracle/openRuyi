@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name openssl-sys
-%global full_version 0.9.117
+%global full_version 0.9.118
 %global pkgname openssl-sys-0.9
 
 Name:           rust-openssl-sys-0.9
-Version:        0.9.117
+Version:        0.9.118
 Release:        %autorelease
 Summary:        Rust crate "openssl-sys"
 License:        MIT
 URL:            https://github.com/rust-openssl/rust-openssl
-#!RemoteAsset:  sha256:b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695
+#!RemoteAsset:  sha256:19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -24,6 +24,7 @@ Requires:       crate(cc-1) >= 1.0.61
 Requires:       crate(libc-0.2/default) >= 0.2.0
 Requires:       crate(pkg-config-0.3) >= 0.3.9
 Requires:       crate(vcpkg-0.2) >= 0.2.8
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 
@@ -43,9 +44,9 @@ This metapackage enables feature "aws-lc" for the Rust openssl-sys crate, by pul
 %package     -n %{name}+aws-lc-fips
 Summary:        FFI bindings to OpenSSL - feature "aws-lc-fips"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(aws-lc-fips-sys-0.13/bindgen) >= 0.13.0
-Requires:       crate(aws-lc-fips-sys-0.13/default) >= 0.13.0
-Requires:       crate(aws-lc-fips-sys-0.13/ssl) >= 0.13.0
+Requires:       crate(aws-lc-fips-sys-0.14/bindgen) >= 0.14.0
+Requires:       crate(aws-lc-fips-sys-0.14/default) >= 0.14.0
+Requires:       crate(aws-lc-fips-sys-0.14/ssl) >= 0.14.0
 Provides:       crate(%{pkgname}/aws-lc-fips) = %{version}
 
 %description -n %{name}+aws-lc-fips
