@@ -1,0 +1,32 @@
+From 07fd8b7fee1663f7dacb0f8a2fd7a0296bb3d4e6 Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Tue, 22 Dec 2026 18:04:11 +0800
+Subject: [PATCH] Cargo.toml: drop the Windows-only dependencies
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+
+diff --git a/Cargo.toml b/Cargo.toml
+index 50ef844..56eff9c 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -71,17 +71,6 @@ default-features = false
+ [dev-dependencies.tempfile]
+ version = "3.26.0"
+ 
+-[target."cfg(windows)".dependencies.winreg]
+-version = "0.56.0"
+-
+-[target."cfg(windows)".dev-dependencies.windows]
+-version = "0.62.1"
+-features = [
+-    "Win32_System_Com",
+-    "Win32_System_Threading",
+-    "Win32_UI_Shell",
+-]
+-
+ [lints.clippy]
+ assert_is_empty = "allow"
+ bool_to_int_with_if = "allow"
+-- 
+2.53.0
+
