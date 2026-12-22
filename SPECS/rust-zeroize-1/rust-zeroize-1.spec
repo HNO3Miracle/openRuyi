@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name zeroize
-%global full_version 1.9.0
+%global full_version 1.9.2
 %global pkgname zeroize-1
 
 Name:           rust-zeroize-1
-Version:        1.9.0
+Version:        1.9.2
 Release:        %autorelease
 Summary:        Rust crate "zeroize"
 License:        Apache-2.0 OR MIT
 URL:            https://github.com/RustCrypto/utils
-#!RemoteAsset:  sha256:e13c156562582aa81c60cb29407084cdb54c4164760106ab78e6c5b0858cf64e
+#!RemoteAsset:  sha256:85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -28,7 +28,7 @@ Provides:       crate(%{pkgname}/simd) = %{version}
 Provides:       crate(%{pkgname}/std) = %{version}
 
 %description
-Uses a portable pure Rust implementation that works everywhere, even WASM!
+Uses a portable pure Rust implementation that works everywhere, even WASM, with `asm!` optimizations on select platforms
 Source code for takopackized Rust crate "zeroize"
 
 %package     -n %{name}+serde
@@ -38,7 +38,7 @@ Requires:       crate(serde-1) >= 1.0.0
 Provides:       crate(%{pkgname}/serde) = %{version}
 
 %description -n %{name}+serde
-Uses a portable pure Rust implementation that works everywhere, even WASM!
+Uses a portable pure Rust implementation that works everywhere, even WASM, with `asm!` optimizations on select platforms
 This metapackage enables feature "serde" for the Rust zeroize crate, by pulling in any additional dependencies needed by that feature.
 
 %package     -n %{name}+zeroize-derive
@@ -49,7 +49,7 @@ Provides:       crate(%{pkgname}/derive) = %{version}
 Provides:       crate(%{pkgname}/zeroize-derive) = %{version}
 
 %description -n %{name}+zeroize-derive
-Uses a portable pure Rust implementation that works everywhere, even WASM!
+Uses a portable pure Rust implementation that works everywhere, even WASM, with `asm!` optimizations on select platforms
 This metapackage enables feature "zeroize_derive" for the Rust zeroize crate, by pulling in any additional dependencies needed by that feature.
 
 Additionally, this package also provides the "derive" feature.
