@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name fastrand
-%global full_version 2.4.1
+%global full_version 2.5.0
 %global pkgname fastrand-2
 
 Name:           rust-fastrand-2
-Version:        2.4.1
+Version:        2.5.0
 Release:        %autorelease
 Summary:        Rust crate "fastrand"
 License:        Apache-2.0 OR MIT
 URL:            https://github.com/smol-rs/fastrand
-#!RemoteAsset:  sha256:9f1f227452a390804cdb637b74a86990f2a7d7ba4b7d5693aac9b4dd6defd8d6
+#!RemoteAsset:  sha256:da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -31,8 +31,8 @@ Source code for takopackized Rust crate "fastrand"
 %package     -n %{name}+getrandom
 Summary:        Simple and fast random number generator - feature "getrandom"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(getrandom-0.3/default) >= 0.3.4
-Requires:       crate(getrandom-0.3/wasm-js) >= 0.3.4
+Requires:       crate(getrandom-0.4/default) >= 0.4.0
+Requires:       crate(getrandom-0.4/wasm-js) >= 0.4.0
 Provides:       crate(%{pkgname}/getrandom) = %{version}
 
 %description -n %{name}+getrandom
