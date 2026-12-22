@@ -1,0 +1,32 @@
+From 5dc38d313c1b7939eca0c73a9342726a134c230d Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Tue, 22 Dec 2026 18:04:10 +0800
+Subject: [PATCH] Cargo.toml: drop the macOS-only objc2-app-kit dependency
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+
+diff --git a/Cargo.toml b/Cargo.toml
+index 8d8163c..a617993 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -110,17 +110,6 @@ default-features = false
+ [target.'cfg(target_os = "macos")'.dependencies.objc2]
+ version = "0.6.0"
+ 
+-[target.'cfg(target_os = "macos")'.dependencies.objc2-app-kit]
+-version = "0.3.0"
+-features = [
+-    "std",
+-    "objc2-core-graphics",
+-    "NSPasteboard",
+-    "NSPasteboardItem",
+-    "NSImage",
+-]
+-default-features = false
+-
+ [target.'cfg(target_os = "macos")'.dependencies.objc2-core-foundation]
+ version = "0.3.0"
+ features = [
+-- 
+2.53.0
+
