@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name deranged
-%global full_version 0.5.8
+%global full_version 0.5.9
 %global pkgname deranged-0.5
 
 Name:           rust-deranged-0.5
-Version:        0.5.8
+Version:        0.5.9
 Release:        %autorelease
 Summary:        Rust crate "deranged"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/jhpratt/deranged
-#!RemoteAsset:  sha256:7cd812cc2bc1d69d4764bd80df88b4317eaef9e773c75226407d9bc0876b211c
+#!RemoteAsset:  sha256:9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -30,7 +30,7 @@ Source code for takopackized Rust crate "deranged"
 %package     -n %{name}+macros
 Summary:        Ranged integers - feature "macros"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(deranged-macros-0.3/default) >= 0.3.0
+Requires:       crate(deranged-macros-0.3/default) >= 0.3.1
 Provides:       crate(%{pkgname}/macros) = %{version}
 
 %description -n %{name}+macros
