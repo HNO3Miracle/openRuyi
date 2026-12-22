@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name quinn-proto
-%global full_version 0.11.13
+%global full_version 0.11.19
 %global pkgname quinn-proto-0.11
 
 Name:           rust-quinn-proto-0.11
-Version:        0.11.13
+Version:        0.11.19
 Release:        %autorelease
 Summary:        Rust crate "quinn-proto"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/quinn-rs/quinn
-#!RemoteAsset:  sha256:f1906b49b0c3bc04b5fe5d86a77925ae6524a19b816ae38ce1e426255f1d8a31
+#!RemoteAsset:  sha256:0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -21,9 +21,10 @@ BuildSystem:    rustcrates
 BuildRequires:  rust-rpm-macros
 
 Requires:       crate(bytes-1/default) >= 1.0.0
-Requires:       crate(getrandom-0.3/wasm-js) >= 0.3.0
+Requires:       crate(getrandom-0.4/wasm-js) >= 0.4.0
 Requires:       crate(lru-slab-0.1/default) >= 0.1.2
-Requires:       crate(rand-0.9/default) >= 0.9.0
+Requires:       crate(rand-0.10/default) >= 0.10.1
+Requires:       crate(rand-pcg-0.10/default) >= 0.10.0
 Requires:       crate(ring-0.17/default) >= 0.17.0
 Requires:       crate(ring-0.17/wasm32-unknown-unknown-js) >= 0.17.0
 Requires:       crate(rustc-hash-2/default) >= 2.0.0
@@ -35,7 +36,9 @@ Requires:       crate(tinyvec-1/alloc) >= 1.1.0
 Requires:       crate(tinyvec-1/default) >= 1.1.0
 Requires:       crate(tracing-0.1/std) >= 0.1.10
 Requires:       crate(web-time-1/default) >= 1.0.0
+
 Provides:       crate(%{pkgname}) = %{version}
+Provides:       crate(%{pkgname}/rustls-post-quantum-test) = %{version}
 
 %description
 Source code for takopackized Rust crate "quinn-proto"
@@ -74,7 +77,7 @@ This metapackage enables feature "aws-lc-rs-fips" for the Rust quinn-proto crate
 %package     -n %{name}+bloom
 Summary:        State machine for the QUIC transport protocol - feature "bloom"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(fastbloom-0.14/default) >= 0.14.0
+Requires:       crate(fastbloom-0.17) >= 0.17.0
 Provides:       crate(%{pkgname}/bloom) = %{version}
 
 %description -n %{name}+bloom
@@ -104,7 +107,7 @@ This metapackage enables feature "log" for the Rust quinn-proto crate, by pullin
 %package     -n %{name}+platform-verifier
 Summary:        State machine for the QUIC transport protocol - feature "platform-verifier"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(rustls-platform-verifier-0.6/default) >= 0.6.0
+Requires:       crate(rustls-platform-verifier-0.7/default) >= 0.7.0
 Provides:       crate(%{pkgname}/platform-verifier) = %{version}
 
 %description -n %{name}+platform-verifier
