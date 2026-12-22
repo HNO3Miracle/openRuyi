@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name toml
-%global full_version 0.5.2
+%global full_version 0.5.11
 %global pkgname toml-0.5
 
 Name:           rust-toml-0.5
-Version:        0.5.2
+Version:        0.5.11
 Release:        %autorelease
 Summary:        Rust crate "toml"
 License:        MIT OR Apache-2.0
-URL:            https://github.com/alexcrichton/toml-rs
-#!RemoteAsset:  sha256:a54ae44b0b2c443e7ef6dd3be16a776bae4daa40684f81e15126bc04e7747308
+URL:            https://github.com/toml-rs/toml
+#!RemoteAsset:  sha256:f4f7f0dd8d50a853a531c426359045b1998f04219d88799810762cd4ad314234
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -21,6 +21,7 @@ BuildSystem:    rustcrates
 BuildRequires:  rust-rpm-macros
 
 Requires:       crate(serde-1/default) >= 1.0.97
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/default) = %{version}
 
@@ -28,16 +29,16 @@ Provides:       crate(%{pkgname}/default) = %{version}
 Provides implementations of the standard Serialize/Deserialize traits for TOML data to facilitate deserializing and serializing Rust structures.
 Source code for takopackized Rust crate "toml"
 
-%package     -n %{name}+linked-hash-map
-Summary:        Native Rust encoder and decoder of TOML-formatted files and streams - feature "linked-hash-map" and 1 more
+%package     -n %{name}+indexmap
+Summary:        Native Rust encoder and decoder of TOML-formatted files and streams - feature "indexmap" and 1 more
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(linked-hash-map-0.5/default) >= 0.5.0
-Provides:       crate(%{pkgname}/linked-hash-map) = %{version}
+Requires:       crate(indexmap-1/default) >= 1.0.0
+Provides:       crate(%{pkgname}/indexmap) = %{version}
 Provides:       crate(%{pkgname}/preserve-order) = %{version}
 
-%description -n %{name}+linked-hash-map
+%description -n %{name}+indexmap
 Provides implementations of the standard Serialize/Deserialize traits for TOML data to facilitate deserializing and serializing Rust structures.
-This metapackage enables feature "linked-hash-map" for the Rust toml crate, by pulling in any additional dependencies needed by that feature.
+This metapackage enables feature "indexmap" for the Rust toml crate, by pulling in any additional dependencies needed by that feature.
 
 Additionally, this package also provides the "preserve_order" feature.
 
