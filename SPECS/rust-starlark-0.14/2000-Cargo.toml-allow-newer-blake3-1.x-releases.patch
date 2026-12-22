@@ -1,0 +1,23 @@
+From fc0ce46e7d316b3691665c70e7b655c6fbafad25 Mon Sep 17 00:00:00 2001
+From: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+Date: Tue, 22 Dec 2026 18:25:00 +0800
+Subject: [PATCH] Cargo.toml: allow newer blake3 1.x releases
+
+Signed-off-by: Xiang'ao Liu <xiangao.or@isrc.iscas.ac.cn>
+
+diff --git a/Cargo.toml b/Cargo.toml
+index e44cb9f..f0475b9 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -61,7 +61,7 @@ features = [
+ version = "1.0.65"
+ 
+ [dependencies.blake3]
+-version = "=1.8.2"
++version = "1.8.2"
+ features = [
+     "default",
+     "rayon",
+-- 
+2.53.0
+
