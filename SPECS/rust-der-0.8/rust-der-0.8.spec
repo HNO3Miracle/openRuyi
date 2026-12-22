@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name der
-%global full_version 0.8.0
+%global full_version 0.8.3
 %global pkgname der-0.8
 
 Name:           rust-der-0.8
-Version:        0.8.0
+Version:        0.8.3
 Release:        %autorelease
 Summary:        Rust crate "der"
 License:        Apache-2.0 OR MIT
 URL:            https://github.com/RustCrypto/formats/tree/master/der
-#!RemoteAsset:  sha256:71fd89660b2dc699704064e59e9dba0147b903e85319429e131620d022be411b
+#!RemoteAsset:  sha256:6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -44,9 +44,10 @@ Additionally, this package also provides the "std" feature.
 Summary:        Pure Rust embedded-friendly implementation of the Distinguished Encoding Rules (DER) for Abstract Syntax Notation One (ASN.1) as described in ITU X.690 with full support for heapless `no_std`/`no_alloc` targets - feature "arbitrary"
 Requires:       crate(%{pkgname}) = %{version}
 Requires:       crate(%{pkgname}/std) = %{version}
-Requires:       crate(arbitrary-1/default) >= 1.4.0
-Requires:       crate(arbitrary-1/derive) >= 1.4.0
+Requires:       crate(arbitrary-1/default) >= 1.4.2
+Requires:       crate(arbitrary-1/derive) >= 1.4.2
 Requires:       crate(const-oid-0.10/arbitrary) >= 0.10.0
+Requires:       crate(derive-arbitrary-1/default) >= 1.4.2
 Provides:       crate(%{pkgname}/arbitrary) = %{version}
 
 %description -n %{name}+arbitrary
