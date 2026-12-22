@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name serde_json
-%global full_version 1.0.151
+%global full_version 1.0.157
 %global pkgname serde-json-1
 
 Name:           rust-serde-json-1
-Version:        1.0.151
+Version:        1.0.157
 Release:        %autorelease
 Summary:        Rust crate "serde_json"
 License:        MIT OR Apache-2.0
 URL:            https://github.com/serde-rs/json
-#!RemoteAsset:  sha256:c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14
+#!RemoteAsset:  sha256:debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -47,7 +47,7 @@ This metapackage enables feature "alloc" for the Rust serde_json crate, by pulli
 %package     -n %{name}+indexmap
 Summary:        JSON serialization file format - feature "indexmap"
 Requires:       crate(%{pkgname}) = %{version}
-Requires:       crate(indexmap-2/default) >= 2.2.3
+Requires:       crate(indexmap-2) >= 2.2.3
 Provides:       crate(%{pkgname}/indexmap) = %{version}
 
 %description -n %{name}+indexmap
@@ -56,8 +56,9 @@ This metapackage enables feature "indexmap" for the Rust serde_json crate, by pu
 %package     -n %{name}+preserve-order
 Summary:        JSON serialization file format - feature "preserve_order"
 Requires:       crate(%{pkgname}) = %{version}
+Requires:       crate(%{pkgname}/alloc) = %{version}
 Requires:       crate(%{pkgname}/indexmap) = %{version}
-Requires:       crate(%{pkgname}/std) = %{version}
+Requires:       crate(foldhash-0.2) >= 0.2.0
 Provides:       crate(%{pkgname}/preserve-order) = %{version}
 
 %description -n %{name}+preserve-order
