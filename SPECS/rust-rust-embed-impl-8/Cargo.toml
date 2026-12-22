@@ -12,7 +12,7 @@
 [package]
 edition = "2018"
 name = "rust-embed-impl"
-version = "8.8.0"
+version = "8.11.0"
 authors = ["pyrossh"]
 build = false
 autolib = false
@@ -54,7 +54,7 @@ version = "1"
 version = "1"
 
 [dependencies.rust-embed-utils]
-version = "8.8.0"
+version = "8.11.0"
 
 [dependencies.shellexpand]
 version = "3"
