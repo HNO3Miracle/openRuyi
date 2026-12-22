@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name mio
-%global full_version 1.2.0
+%global full_version 1.2.4
 %global pkgname mio-1
 
 Name:           rust-mio-1
-Version:        1.2.0
+Version:        1.2.4
 Release:        %autorelease
 Summary:        Rust crate "mio"
 License:        MIT
 URL:            https://github.com/tokio-rs/mio
-#!RemoteAsset:  sha256:50b7e5b27aa02a74bac8c3f23f448f8d87ff11f92d3aac1a6ed369ee08cc56c1
+#!RemoteAsset:  sha256:1788edb87fdc09c7e26304471e2f5be8cdefb1b6930d6e3985fc02ff53bf86ee
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
@@ -32,6 +32,7 @@ Requires:       crate(windows-sys-0.61/win32-security) >= 0.61.0
 Requires:       crate(windows-sys-0.61/win32-storage-filesystem) >= 0.61.0
 Requires:       crate(windows-sys-0.61/win32-system-io) >= 0.61.0
 Requires:       crate(windows-sys-0.61/win32-system-windowsprogramming) >= 0.61.0
+
 Provides:       crate(%{pkgname}) = %{version}
 Provides:       crate(%{pkgname}/net) = %{version}
 Provides:       crate(%{pkgname}/os-poll) = %{version}
