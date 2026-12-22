@@ -4,16 +4,16 @@
 # SPDX-License-Identifier: MulanPSL-2.0
 
 %global crate_name winnow
-%global full_version 1.0.3
+%global full_version 1.0.4
 %global pkgname winnow-1
 
 Name:           rust-winnow-1
-Version:        1.0.3
+Version:        1.0.4
 Release:        %autorelease
 Summary:        Rust crate "winnow"
 License:        MIT
 URL:            https://github.com/winnow-rs/winnow
-#!RemoteAsset:  sha256:0592e1c9d151f854e6fd382574c3a0855250e1d9b2f99d9281c6e6391af352f1
+#!RemoteAsset:  sha256:23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81
 Source:         https://static.crates.io/crates/%{crate_name}/%{full_version}/download#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildSystem:    rustcrates
