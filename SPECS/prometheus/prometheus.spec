@@ -274,6 +274,9 @@ BuildRequires:  go(sigs.k8s.io/yaml)
 1000-hetzner-remove-retired-datacenter-field.patch
 # https://github.com/prometheus/prometheus/pull/19618
 1001-vultr-support-govultr-3.33.patch
+# Give the compaction more than one second to finish on slow build workers.
+# https://github.com/prometheus/prometheus/commit/59c42d47319b2a938c02219e9688b3cdef793f23
+1002-tsdb-wait-longer-for-OOO-compaction-in-querier-tests.patch
 # Use the automemlimit v1 API provided by the repository package.
 2000-use-automemlimit-v1-Set-API.patch
 # Match the OpenTelemetry schema URL provided by the packaged SDK.
